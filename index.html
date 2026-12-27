@@ -130,6 +130,17 @@ a{color:inherit}
 .hist a{color:#05a24a;font-weight:700}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--charcoal);color:#fff;padding:10px 18px;border-radius:999px;z-index:120;display:none;font-size:14px;max-width:90vw;text-align:center}
 footer{text-align:center;color:var(--mid-gray);font-size:13px;padding:20px 16px 30px}
+.pimg{display:block;width:calc(100% + 32px);margin:-16px -16px 4px;aspect-ratio:1/1;border:0;padding:0;background:var(--cream);border-radius:9px 9px 0 0;overflow:hidden;cursor:zoom-in}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.sw{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mid-gray)}
+.sw button{border:1.5px solid var(--light-gray);padding:0;background:var(--cream);border-radius:8px;width:56px;height:56px;overflow:hidden;cursor:zoom-in;flex:none}
+.sw img{width:100%;height:100%;object-fit:cover;display:block}
+.cv-sub{font-size:14px;color:var(--mid-gray);margin:6px 0 10px}
+.cv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-bottom:14px}
+.cv-grid button{border:2px solid var(--light-gray);background:#fff;border-radius:8px;padding:4px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--charcoal)}
+.cv-grid button.on{border-color:var(--coral)}
+.cv-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:5px;background:var(--cream)}
+#cvBig{display:block;width:100%;border-radius:8px;margin-bottom:10px;background:var(--cream)}
 .card-btn{align-self:flex-start;border:1.5px solid var(--blush);background:#fff;color:var(--deep-rose);border-radius:6px;min-height:36px;padding:0 12px;font-size:14px}
 select.spec{appearance:auto}
 .modal.cv{max-width:640px}
@@ -225,6 +236,7 @@ select.spec{appearance:auto}
   <div class="modal cv" role="dialog" aria-modal="true" aria-labelledby="cvTitle">
     <h2 id="cvTitle"></h2>
     <div id="cvImgs"></div>
+    <div id="cvColors"></div>
     <button class="ghost" id="cvClose">關閉</button>
   </div>
 </div>
@@ -381,10 +393,27 @@ const expandOpts = str => String(str || '').split(/[,，、\n]/).map(t => t.trim
 });
 const optsOf = p => p.opts === '自填' ? 'free' : expandOpts(p.opts);
 // 色卡圖片：Google 雲端硬碟分享連結、完整網址，或放在網站「色卡」資料夾的檔名；多張用逗號分隔
-const imgsOf = p => String(p.img || '').split(/[,，\s]+/).filter(Boolean).map(u => {
+// 寫法：第一張＝商品主圖；「05=檔名」＝色號 05 的色卡；「彩膠-*.jpg」＝每個色號各一張（* 換成色號）
+const imgUrl = u => {
   const id = (u.match(/\/d\/([\w-]{20,})/) || u.match(/[?&]id=([\w-]{20,})/) || [])[1];
-  return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w1600` : /^https?:\/\//.test(u) ? u : '色卡/' + u;
-});
+  return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w1600` : /^https?:\/\//.test(u) ? u : '色卡/' + encodeURI(u);
+};
+const imgCache = new Map();
+const imgInfo = p => {
+  const key = p.img || '';
+  if (imgCache.has(key)) return imgCache.get(key);
+  const r = {main: [], map: {}, pat: ''};
+  String(key).split(/[,，\n]+/).map(t => t.trim()).filter(Boolean).forEach(t => {
+    const m = t.match(/^([^=＝\/]+?)\s*[=＝]\s*(.+)$/);
+    if (m && !/^https?:/.test(t)) r.map[m[1].trim()] = imgUrl(m[2].trim());
+    else if (t.includes('*')) r.pat = t;
+    else r.main.push(imgUrl(t));
+  });
+  imgCache.set(key, r); return r;
+};
+const imgsOf = p => imgInfo(p).main;
+const colorImg = (p, v) => { const r = imgInfo(p); return r.map[v] || (r.pat && v ? imgUrl(r.pat.replace('*', v)) : ''); };
+const hasColorImgs = p => { const r = imgInfo(p); return !!(r.pat || Object.keys(r.map).length); };
 
 let cat = 'all', q = '', ship = '', type = 'normal';
 let cart = load('yy_cart', []);
@@ -442,6 +471,21 @@ function specField(p, i) {
   return `<select class="spec" id="spec_${i}" aria-label="${esc(p.name)} 色號"><option value="">${/^[A-Za-z]*\d/.test(o[0]) ? `請選擇色號（${o.length} 色）` : `請選擇款式（${o.length} 種）`}</option>${o.map(v => `<option>${esc(v)}</option>`).join('')}</select>`;
 }
 
+let cvIdx = -1;
+function openViewer(i, colorFirst) {
+  const p = PRODUCTS[i], o = optsOf(p), sp = $('spec_' + i), cur = sp ? sp.value : '';
+  cvIdx = i;
+  $('cvTitle').textContent = p.name;
+  const main = imgsOf(p), curImg = cur && colorImg(p, cur);
+  const big = colorFirst && curImg ? [curImg] : main;
+  $('cvImgs').innerHTML = big.map(u => `<img src="${esc(u)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`).join('');
+  const tiles = Array.isArray(o) ? o.map(v => ({v, u: colorImg(p, v)})).filter(t => t.u) : [];
+  $('cvColors').innerHTML = tiles.length ? `<div class="cv-sub">點色卡直接選色號（${tiles.length} 色）</div><div class="cv-grid">${tiles.map(t =>
+    `<button data-pick="${esc(t.v)}" class="${t.v === cur ? 'on' : ''}"><img src="${esc(t.u)}" alt="${esc(t.v)}" loading="lazy" onerror="this.parentNode.remove()">${esc(t.v)}</button>`).join('')}</div>` : '';
+  $('cardView').classList.add('show');
+  $('cardView').querySelector('.modal').scrollTop = 0;
+}
+
 function renderProducts() {
   const k = q.trim().toLowerCase(), on = gbActive();
   const list = PRODUCTS.map((p,i) => ({p,i})).filter(({p}) => (cat==='all' || p.cat===cat) && (!k || p.name.toLowerCase().includes(k) || String(p.id).toLowerCase().includes(k)));
@@ -453,12 +497,16 @@ function renderProducts() {
       ? `<span class="price-sale">${money(p.gb)}</span><span class="price-tag">團購價</span><span class="price-other">一般價 ${money(p.price)}</span>`
       : hasGb ? `<span class="price-sale">${money(p.price)}</span><span class="price-other">團購價 ${money(p.gb)}</span>`
       : `<span class="price-sale">${money(p.price)}</span>`;
+    const im = imgsOf(p);
+    const ci = Array.isArray(optsOf(p)) && hasColorImgs(p);
     return `<div class="product-card ${n?'in':''}">
+      ${im.length ? `<button class="pimg" data-card="${i}" aria-label="看 ${esc(p.name)} 大圖"><img src="${esc(im[0])}" alt="${esc(p.name)}" loading="lazy"></button>` : ''}
       <div class="code">${esc(p.id || '—')}</div>
       <div class="name">${esc(p.name)}</div>
       <div class="price-row">${price}</div>
       ${specField(p, i)}
-      ${imgsOf(p).length ? `<button class="card-btn" data-card="${i}">看色卡</button>` : ''}
+      ${ci ? `<div class="sw hidden" id="sw_${i}"><button data-card="${i}" data-color="1" aria-label="看所選色號色卡"><img alt=""></button><span></span></div>` : ''}
+      ${ci ? `<button class="card-btn" data-card="${i}">看全部色卡</button>` : im.length > 1 ? `<button class="card-btn" data-card="${i}">看更多照片</button>` : ''}
       <div class="qty-row">
         <button class="qty-btn" data-dq="${i}" data-d="-1" aria-label="減少">−</button>
         <span class="qty-display" id="qty_${i}">${qty[i] || 1}</span>
@@ -590,10 +638,11 @@ document.addEventListener('click', e => {
   else if (d.cq) { const c = cart[d.cq]; c.q = Math.max(1, c.q + (+d.d)); renderCart(); renderProducts(); }
   else if (d.rm) { cart.splice(+d.rm, 1); renderCart(); renderProducts(); }
   else if (d.card) {
-    const p = PRODUCTS[d.card];
-    $('cvTitle').textContent = p.name;
-    $('cvImgs').innerHTML = imgsOf(p).map(u => `<img src="${esc(u)}" alt="${esc(p.name)} 色卡" loading="lazy">`).join('');
-    $('cardView').classList.add('show');
+    openViewer(+d.card, !!d.color);
+  }
+  else if (d.pick !== undefined) {
+    const sp = $('spec_' + cvIdx); sp.value = d.pick; sp.dispatchEvent(new Event('change', {bubbles: true}));
+    $('cardView').classList.remove('show'); toast('已選擇 ' + d.pick + '，按「加入清單」即可');
   }
   else if (b.id === 'cvClose') $('cardView').classList.remove('show');
   else if (b.id === 'barBtn') $('cartTop').scrollIntoView({behavior:'smooth'});
@@ -602,6 +651,15 @@ document.addEventListener('click', e => {
   else if (b.id === 'mClose') { $('successModal').classList.remove('show'); window.scrollTo({top:0, behavior:'smooth'}); }
 });
 document.addEventListener('change', e => {
+  if (e.target.classList && e.target.classList.contains('spec')) {
+    const i = e.target.id.slice(5), box = $('sw_' + i);
+    if (box) {
+      const u = colorImg(PRODUCTS[i], e.target.value);
+      box.classList.toggle('hidden', !u);
+      if (u) { const img = box.querySelector('img'); img.onerror = () => box.classList.add('hidden'); img.src = u; box.querySelector('span').textContent = '已選 ' + e.target.value + '，點圖看大圖'; }
+    }
+    return;
+  }
   if (e.target.name === 'ship') {
     ship = e.target.value;
     document.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x.dataset.k === ship));

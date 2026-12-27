@@ -3,721 +3,626 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>No.9 夏季團購活動 2026</title>
+<title>蘊穎美學 No.9 美甲材料</title>
+<meta name="claude:search" content="蘊穎美學的 No.9 美甲材料線上訂購頁：依分類瀏覽或搜尋底膠、建構膠、彩膠、貓眼、套組與工具，團購期間可選團購價預購或一般價急單，填色號加入購物清單，選 7-11 賣貨便、全家好賣＋或郵局寄送後，把訂單傳到官方 LINE 取得匯款帳號。米白與珊瑚色的團購訂單頁。">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --cream: #fdf8f2;
-    --warm-white: #fffcf7;
-    --blush: #f2c4b8;
-    --coral: #e8856a;
-    --deep-rose: #c45f4a;
-    --gold: #c9a96e;
-    --deep-gold: #9a7a45;
-    --sage: #8aaa8c;
-    --charcoal: #2d2d2d;
-    --mid-gray: #666;
-    --light-gray: #e8e0d8;
-  }
+:root{--cream:#fdf8f2;--warm-white:#fffcf7;--blush:#f2c4b8;--coral:#e8856a;--deep-rose:#c45f4a;--gold:#c9a96e;--deep-gold:#9a7a45;--sage:#8aaa8c;--charcoal:#2d2d2d;--mid-gray:#666;--light-gray:#e8e0d8;--line:#06c755}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--cream);font-family:'Noto Serif TC',serif;color:var(--charcoal);min-height:100vh;overflow-x:clip;padding-bottom:84px}
+button,input,select,textarea{font-family:inherit;font-size:16px;color:var(--charcoal)}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+a{color:inherit}
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+.hero{background:linear-gradient(160deg,#fce8e0 0%,#fdf4ec 45%,#e8f0e8 100%);padding:48px 20px 40px;text-align:center}
+.brand{display:inline-block;border:1.5px solid var(--gold);color:var(--deep-gold);font-size:14px;padding:5px 18px;margin-bottom:18px}
+.hero h1{font-family:'Playfair Display','Noto Serif TC',serif;font-size:clamp(32px,6vw,52px);line-height:1.15;margin-bottom:10px}
+.hero h1 em{font-style:italic;color:var(--coral)}
+.hero-sub{font-size:15px;color:var(--mid-gray);margin-bottom:24px}
+.info-pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pill{background:rgba(255,255,255,.8);border:1px solid var(--light-gray);border-radius:40px;padding:7px 18px;font-size:14px}
+.pill strong{color:var(--deep-rose)}
 
-  body {
-    background: var(--cream);
-    font-family: 'Noto Serif TC', serif;
-    color: var(--charcoal);
-    min-height: 100vh;
-  }
+.container{max-width:880px;margin:0 auto;padding:32px 16px 60px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:28px}
+.steps div{background:var(--warm-white);border:1.5px solid var(--light-gray);border-radius:10px;padding:12px;font-size:14px;line-height:1.5}
+.steps b{display:block;color:var(--deep-rose);font-size:15px}
+@media(max-width:600px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-  /* ── Hero ── */
-  .hero {
-    background: linear-gradient(160deg, #fce8e0 0%, #fdf4ec 45%, #e8f0e8 100%);
-    padding: 60px 20px 50px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute; inset: 0;
-    background: radial-gradient(ellipse 60% 40% at 80% 20%, rgba(201,169,110,.18) 0%, transparent 70%),
-                radial-gradient(ellipse 50% 35% at 15% 80%, rgba(232,133,106,.13) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .badge {
-    display: inline-block;
-    border: 1.5px solid var(--gold);
-    color: var(--deep-gold);
-    font-size: 12px;
-    letter-spacing: 4px;
-    padding: 5px 18px;
-    margin-bottom: 22px;
-    text-transform: uppercase;
-  }
-  .hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(32px, 6vw, 60px);
-    font-weight: 700;
-    color: var(--charcoal);
-    line-height: 1.15;
-    margin-bottom: 10px;
-  }
-  .hero h1 em {
-    font-style: italic;
-    color: var(--coral);
-  }
-  .hero-sub {
-    font-size: 15px;
-    color: var(--mid-gray);
-    letter-spacing: 1px;
-    margin-bottom: 30px;
-  }
-  .info-pills {
-    display: flex; flex-wrap: wrap; gap: 10px;
-    justify-content: center;
-    margin-bottom: 10px;
-  }
-  .pill {
-    background: rgba(255,255,255,.75);
-    border: 1px solid var(--light-gray);
-    border-radius: 40px;
-    padding: 7px 20px;
-    font-size: 13px;
-    color: var(--charcoal);
-    display: flex; align-items: center; gap: 7px;
-  }
-  .pill span.icon { font-size: 16px; }
-  .pill strong { color: var(--coral); }
+.section-title{display:flex;align-items:center;gap:14px;margin:8px 0 20px}
+.section-title h2{font-size:19px;font-weight:700;white-space:nowrap}
+.section-title::before,.section-title::after{content:'';flex:1;height:1px;background:var(--light-gray)}
 
-  /* ── Main layout ── */
-  .container {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 40px 20px 80px;
-  }
+.notice-box{background:#fff9f5;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:16px 20px;margin-bottom:28px;font-size:14px;line-height:1.9}
+.notice-box h3{font-size:15px;color:var(--deep-gold);margin-bottom:6px}
 
-  /* ── Section title ── */
-  .section-title {
-    display: flex; align-items: center; gap: 14px;
-    margin-bottom: 22px;
-  }
-  .section-title h2 {
-    font-size: 18px; font-weight: 700; letter-spacing: 1px;
-  }
-  .section-title::before,
-  .section-title::after {
-    content: ''; flex: 1; height: 1px; background: var(--light-gray);
-  }
+.modes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:22px}
+.mode{border:2px solid var(--light-gray);border-radius:12px;padding:14px;background:var(--warm-white);text-align:left;line-height:1.5}
+.mode b{display:block;font-size:16px}
+.mode small{display:block;color:var(--mid-gray);font-size:13px}
+.mode.on{border-color:var(--coral);background:#fff3ee}
+.mode.on b{color:var(--deep-rose)}
+.modes-title{font-size:14px;color:var(--mid-gray);font-weight:600;margin-bottom:8px}
+@media(max-width:420px){.modes{grid-template-columns:1fr}}
 
-  /* ── Search ── */
-  .search-wrap {
-    position: relative; margin-bottom: 28px;
-  }
-  .search-wrap input {
-    width: 100%;
-    padding: 13px 18px 13px 46px;
-    border: 1.5px solid var(--light-gray);
-    border-radius: 8px;
-    font-size: 14px;
-    font-family: inherit;
-    background: var(--warm-white);
-    transition: border .2s;
-    outline: none;
-  }
-  .search-wrap input:focus { border-color: var(--coral); }
-  .search-wrap .si { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--mid-gray); font-size: 18px; }
+.search-wrap input{width:100%;padding:12px 18px;border:1.5px solid var(--light-gray);border-radius:8px;background:var(--warm-white);margin-bottom:16px;min-height:46px}
+.search-wrap input:focus{border-color:var(--coral);outline:none}
+.tabs{display:flex;gap:8px;margin-bottom:20px;overflow-x:auto;padding-bottom:4px}
+.tab{flex:none;padding:8px 16px;min-height:40px;border-radius:40px;font-size:14px;border:1.5px solid var(--light-gray);background:transparent;color:var(--mid-gray)}
+.tab.active,.tab:hover{border-color:var(--coral);color:var(--deep-rose);background:rgba(232,133,106,.08)}
 
-  /* ── Category tabs ── */
-  .tabs {
-    display: flex; flex-wrap: wrap; gap: 8px;
-    margin-bottom: 24px;
-  }
-  .tab {
-    padding: 7px 16px;
-    border-radius: 40px;
-    font-size: 13px;
-    border: 1.5px solid var(--light-gray);
-    background: transparent;
-    cursor: pointer;
-    font-family: inherit;
-    color: var(--mid-gray);
-    transition: all .18s;
-  }
-  .tab.active, .tab:hover {
-    border-color: var(--coral);
-    color: var(--coral);
-    background: rgba(232,133,106,.07);
-  }
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:40px}
+.product-card{background:var(--warm-white);border:1.5px solid var(--light-gray);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.product-card.in{border-color:var(--sage)}
+.code{font-size:12px;color:var(--mid-gray)}
+.name{font-size:15px;font-weight:600;line-height:1.45}
+.price-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.price-sale{font-size:20px;font-weight:700;color:var(--deep-rose)}
+.price-tag{font-size:12px;color:var(--deep-rose);border:1px solid var(--blush);border-radius:4px;padding:0 5px}
+.price-other{font-size:13px;color:#888}
+.spec{width:100%;padding:8px 12px;min-height:42px;border:1.5px solid var(--light-gray);border-radius:7px;background:var(--cream)}
+.qty-row{display:flex;align-items:center;gap:6px;margin-top:auto}
+.qty-btn{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--light-gray);background:var(--cream);font-size:17px;display:flex;align-items:center;justify-content:center;flex:none}
+.qty-btn:hover{border-color:var(--coral);color:var(--coral)}
+.qty-display{width:32px;text-align:center;font-weight:600}
+.add-btn{margin-left:auto;background:var(--coral);color:#fff;border:none;border-radius:6px;padding:0 14px;min-height:40px;font-size:14px}
+.add-btn:hover{background:var(--deep-rose)}
+.incart{font-size:13px;color:#4c7a4f}
+.no-results{color:var(--mid-gray);text-align:center;padding:30px 0}
 
-  /* ── Product cards ── */
-  .products-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 14px;
-    margin-bottom: 40px;
-  }
-  .product-card {
-    background: var(--warm-white);
-    border: 1.5px solid var(--light-gray);
-    border-radius: 10px;
-    padding: 16px;
-    transition: box-shadow .2s, border-color .2s;
-  }
-  .product-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.07); border-color: var(--blush); }
-  .product-card .code { font-size: 11px; color: var(--mid-gray); letter-spacing: 1px; margin-bottom: 4px; }
-  .product-card .name { font-size: 14px; font-weight: 600; line-height: 1.45; margin-bottom: 10px; min-height: 40px; }
-  .product-card .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
-  .product-card .price-sale { font-size: 20px; font-weight: 700; color: var(--coral); }
-  .product-card .price-orig { font-size: 12px; color: #aaa; text-decoration: line-through; }
-  .qty-row { display: flex; align-items: center; gap: 8px; }
-  .qty-btn {
-    width: 30px; height: 30px; border-radius: 50%;
-    border: 1.5px solid var(--light-gray);
-    background: var(--cream);
-    font-size: 16px; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    transition: all .15s;
-    color: var(--charcoal);
-  }
-  .qty-btn:hover { border-color: var(--coral); color: var(--coral); }
-  .qty-display { width: 36px; text-align: center; font-size: 15px; font-weight: 600; }
-  .add-btn {
-    margin-left: auto;
-    background: var(--coral);
-    color: #fff;
-    border: none;
-    border-radius: 6px;
-    padding: 7px 14px;
-    font-size: 13px;
-    font-family: inherit;
-    cursor: pointer;
-    transition: background .15s;
-  }
-  .add-btn:hover { background: var(--deep-rose); }
-  .add-btn.added { background: var(--sage); }
+.box{background:var(--warm-white);border:1.5px solid var(--light-gray);border-radius:12px;padding:22px;margin-bottom:28px}
+.cart-type{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:#fff3ee;border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:8px}
+.cart-type button{border:1.5px solid var(--blush);background:#fff;border-radius:6px;min-height:36px;padding:0 12px;font-size:14px}
+.cart-empty{text-align:center;color:var(--mid-gray);padding:16px 0}
+.cart-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--light-gray);font-size:14px}
+.ci-name{font-weight:600;line-height:1.4}
+.ci-spec{display:block;font-weight:400;color:var(--mid-gray);font-size:13px}
+.ci-qty{display:flex;align-items:center;gap:4px}
+.ci-price{font-weight:700;color:var(--deep-rose);white-space:nowrap}
+.ci-remove{border:0;background:none;color:#bbb;font-size:18px;width:36px;height:36px}
+.ci-remove:hover{color:var(--deep-rose)}
+.sum{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding-top:14px;font-size:15px}
+.sum .t{font-size:18px;font-weight:700}
+.sum .tp{font-size:24px;font-weight:700;color:var(--deep-rose)}
+@media(max-width:480px){.cart-item{grid-template-columns:minmax(0,1fr) auto}.ci-qty{grid-column:1}.ci-price{text-align:right}.ci-remove{grid-row:1;grid-column:2}}
 
-  /* ── Cart ── */
-  .cart-section {
-    background: var(--warm-white);
-    border: 1.5px solid var(--light-gray);
-    border-radius: 12px;
-    padding: 28px;
-    margin-bottom: 30px;
-  }
-  .cart-empty { text-align: center; color: var(--mid-gray); padding: 20px 0; font-size: 14px; }
-  .cart-item {
-    display: grid;
-    grid-template-columns: 1fr auto auto auto;
-    gap: 10px;
-    align-items: center;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--light-gray);
-    font-size: 13px;
-  }
-  .cart-item:last-child { border-bottom: none; }
-  .cart-item .ci-name { font-weight: 600; line-height: 1.4; }
-  .ci-qty-ctrl { display: flex; align-items: center; gap: 6px; }
-  .ci-qty-num { min-width: 20px; text-align: center; font-weight: 600; font-size: 14px; }
-  .cart-item .ci-price { font-weight: 700; color: var(--coral); white-space: nowrap; }
-  .cart-item .ci-remove { cursor: pointer; color: #ccc; font-size: 16px; }
-  .cart-item .ci-remove:hover { color: var(--coral); }
-  .cart-total {
-    display: flex; justify-content: space-between; align-items: center;
-    padding-top: 16px;
-    font-size: 17px; font-weight: 700;
-  }
-  .cart-total .total-price { color: var(--coral); font-size: 22px; }
+.form-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}}
+.fg{display:flex;flex-direction:column;gap:6px}
+.fg.full{grid-column:1/-1}
+.fg label,.legend{font-size:14px;color:var(--mid-gray);font-weight:600}
+.fg input,.fg textarea{padding:11px 14px;min-height:46px;border:1.5px solid var(--light-gray);border-radius:7px;background:var(--cream)}
+.fg input:focus,.fg textarea:focus{border-color:var(--coral);outline:none}
+.fg textarea{resize:vertical;min-height:80px}
+.err{color:#b3261e;font-size:13px;display:none}
+.bad .err{display:block}.bad input{border-color:#b3261e}
+.ship{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;border:2px solid var(--light-gray);border-radius:10px;padding:12px 14px;cursor:pointer;background:var(--cream)}
+.opt input{width:20px;height:20px;accent-color:var(--deep-rose);flex:none}
+.opt.on{border-color:var(--coral);background:#fff3ee}
+.opt .f{margin-left:auto;font-weight:700;white-space:nowrap;font-size:14px}
+.opt small{display:block;color:var(--mid-gray);font-size:13px}
+.logo{display:inline-block;border-radius:4px;padding:1px 8px;color:#fff;font-size:13px;font-weight:700;margin-right:4px}
+.l711{background:#f47b20}.lfm{background:#00a0e9}.lpo{background:#127e3b}
 
-  /* ── Buyer form ── */
-  .form-section {
-    background: var(--warm-white);
-    border: 1.5px solid var(--light-gray);
-    border-radius: 12px;
-    padding: 28px;
-    margin-bottom: 30px;
-  }
-  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  @media(max-width:520px){ .form-grid { grid-template-columns: 1fr; } }
-  .form-group { display: flex; flex-direction: column; gap: 6px; }
-  .form-group.full { grid-column: 1/-1; }
-  .form-group label { font-size: 13px; color: var(--mid-gray); font-weight: 600; }
-  .form-group input, .form-group select, .form-group textarea {
-    padding: 11px 14px;
-    border: 1.5px solid var(--light-gray);
-    border-radius: 7px;
-    font-size: 14px;
-    font-family: inherit;
-    background: var(--cream);
-    transition: border .2s;
-    outline: none;
-    color: var(--charcoal);
-  }
-  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--coral); }
-  .form-group textarea { resize: vertical; min-height: 80px; }
+.submit-btn{width:100%;padding:18px;min-height:56px;background:linear-gradient(135deg,var(--coral),var(--deep-rose));color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:700;box-shadow:0 6px 20px rgba(232,133,106,.35)}
+.submit-btn:disabled{opacity:.6}
 
-  /* ── Notice box ── */
-  .notice-box {
-    background: linear-gradient(135deg, #fff9f5, #f8f5f0);
-    border-left: 3px solid var(--gold);
-    border-radius: 0 8px 8px 0;
-    padding: 16px 20px;
-    margin-bottom: 30px;
-    font-size: 13px;
-    line-height: 1.9;
-    color: var(--charcoal);
-  }
-  .notice-box h3 { font-size: 14px; color: var(--deep-gold); margin-bottom: 8px; }
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--charcoal);color:#fff;display:none;align-items:center;gap:12px;padding:12px max(16px,env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom))}
+.bar.show{display:flex}
+.bar .bt{flex:1;font-size:15px}
+.bar button{background:var(--coral);color:#fff;border:0;border-radius:8px;min-height:44px;padding:0 18px;font-weight:700}
 
-  /* ── Submit ── */
-  .submit-btn {
-    width: 100%;
-    padding: 18px;
-    background: linear-gradient(135deg, var(--coral), var(--deep-rose));
-    color: #fff;
-    border: none;
-    border-radius: 10px;
-    font-size: 17px;
-    font-family: inherit;
-    font-weight: 700;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: opacity .2s, transform .15s;
-    box-shadow: 0 6px 20px rgba(232,133,106,.35);
-  }
-  .submit-btn:hover { opacity: .9; transform: translateY(-1px); }
-  .submit-btn:active { transform: translateY(0); }
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.show{display:flex}
+.modal{background:#fff;border-radius:16px;padding:28px 24px;max-width:460px;width:100%;max-height:100%;overflow-y:auto}
+.modal h2{font-size:22px;margin-bottom:6px;text-align:center}
+.modal .no{text-align:center;color:var(--mid-gray);margin-bottom:16px}
+.modal .no b{color:var(--deep-rose);font-size:18px}
+.modal ol{padding-left:22px;font-size:15px;line-height:1.8;margin:12px 0 18px}
+.modal pre{white-space:pre-wrap;background:var(--cream);border-radius:8px;padding:12px;font-family:inherit;font-size:13px;max-height:160px;overflow:auto;margin-bottom:12px}
+.line-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;background:var(--line);color:#fff;text-decoration:none;border-radius:10px;font-weight:700;font-size:17px;margin-bottom:10px}
+.ghost{width:100%;min-height:46px;border:1.5px solid var(--light-gray);background:#fff;border-radius:10px;margin-bottom:8px}
+.warn{background:#fff4d6;border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:12px}
 
-  /* ── Success modal ── */
-  .modal-overlay {
-    display: none; position: fixed; inset: 0;
-    background: rgba(0,0,0,.45); z-index: 999;
-    align-items: center; justify-content: center;
-  }
-  .modal-overlay.show { display: flex; }
-  .modal {
-    background: #fff; border-radius: 16px;
-    padding: 40px 36px; max-width: 420px; width: 90%;
-    text-align: center; animation: pop .3s ease;
-  }
-  @keyframes pop { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-  .modal .emoji { font-size: 48px; margin-bottom: 14px; }
-  .modal h2 { font-size: 22px; margin-bottom: 10px; }
-  .modal p { font-size: 14px; color: var(--mid-gray); line-height: 1.8; margin-bottom: 22px; }
-  .modal-close {
-    background: var(--coral); color: #fff; border: none;
-    padding: 12px 36px; border-radius: 8px; font-size: 15px;
-    font-family: inherit; cursor: pointer;
-  }
-
-  /* ── Misc ── */
-  .hidden { display: none !important; }
-  .count-badge {
-    display: inline-flex; align-items: center; justify-content: center;
-    background: var(--coral); color: #fff;
-    width: 20px; height: 20px; border-radius: 50%; font-size: 11px;
-    margin-left: 6px; font-weight: 700;
-  }
-  .no-results { color: var(--mid-gray); text-align: center; padding: 30px 0; font-size: 14px; }
+.hist .o{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--light-gray);font-size:14px}
+.hist a{color:#05a24a;font-weight:700}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--charcoal);color:#fff;padding:10px 18px;border-radius:999px;z-index:120;display:none;font-size:14px;max-width:90vw;text-align:center}
+footer{text-align:center;color:var(--mid-gray);font-size:13px;padding:20px 16px 30px}
+.card-btn{align-self:flex-start;border:1.5px solid var(--blush);background:#fff;color:var(--deep-rose);border-radius:6px;min-height:36px;padding:0 12px;font-size:14px}
+select.spec{appearance:auto}
+.modal.cv{max-width:640px}
+.modal.cv h2{font-size:18px;margin-bottom:12px}
+#cvImgs img{display:block;width:100%;height:auto;border-radius:8px;margin-bottom:10px;background:var(--cream)}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
 
-<!-- Hero -->
 <div class="hero">
-  <div class="badge">✦ Summer Group Buy 2026 ✦</div>
-  <h1>No.9 系列<br><em>夏季團購活動</em></h1>
-  <p class="hero-sub">全系列商品 · 活動優惠價</p>
-  <div class="info-pills">
-    <div class="pill"><span class="icon">📅</span>活動期間 <strong>2026/5/18 – 6/2</strong></div>
-    <div class="pill"><span class="icon">🚚</span>統一出貨 <strong>2026/7/9</strong></div>
-    <div class="pill"><span class="icon">🏷️</span>活動優惠價 限時特惠</div>
-  </div>
+  <div class="brand">蘊穎美學</div>
+  <h1>No.9 美甲材料<br><em id="heroEm">線上訂購</em></h1>
+  <p class="hero-sub" id="heroSub">先匯款後出貨 · 7-11 · 全家 · 郵局</p>
+  <div class="info-pills" id="pills"></div>
 </div>
 
 <div class="container">
 
-  <!-- Notice -->
+  <div class="steps">
+    <div><b>1 選商品</b>彩膠請填色號</div>
+    <div><b>2 送出訂單</b>傳到官方 LINE</div>
+    <div><b>3 匯款</b>LINE 提供帳號</div>
+    <div><b>4 出貨</b>確認收款後寄出</div>
+  </div>
+
   <div class="notice-box">
-    <h3>📌 注意事項</h3>
-    ‧ 本次團購統一於 <strong>2026/7/9</strong> 出貨，不提前出貨。<br>
-    ‧ 活動期間 <strong>2026/5/18 – 2026/6/2</strong>，逾期恕不受理。<br>
-    ‧ 提交訂單後請保留確認畫面，如有疑問請透過 LINE 聯絡。<br>
-    ‧ 部分商品為特殊色號／套組，下單前請確認規格。
+    <h3>注意事項</h3>
+    <div id="notice"></div>
   </div>
 
-  <!-- Product Selection -->
+  <div id="modeWrap" class="hidden">
+    <div class="modes-title">請選擇訂購方式</div>
+    <div class="modes" id="modes"></div>
+  </div>
+
   <div class="section-title"><h2>選購商品</h2></div>
-
-  <div class="search-wrap">
-    <span class="si">🔍</span>
-    <input type="text" id="searchInput" placeholder="搜尋商品名稱或編號…" oninput="filterProducts()">
-  </div>
-
-  <div class="tabs" id="tabs">
-    <button class="tab active" onclick="filterCat('all',this)">全部</button>
-    <button class="tab" onclick="filterCat('底膠/上層膠',this)">底膠/上層膠</button>
-    <button class="tab" onclick="filterCat('建構膠',this)">建構膠</button>
-    <button class="tab" onclick="filterCat('彩膠/貓眼',this)">彩膠/貓眼</button>
-    <button class="tab" onclick="filterCat('暈染/拉絲',this)">暈染/拉絲</button>
-    <button class="tab" onclick="filterCat('套組',this)">套組</button>
-    <button class="tab" onclick="filterCat('機器/工具',this)">機器/工具</button>
-    <button class="tab" onclick="filterCat('耗材',this)">耗材/磨棒</button>
-  </div>
-
+  <div class="search-wrap"><input type="search" id="searchInput" placeholder="搜尋商品名稱或編號…" aria-label="搜尋商品"></div>
+  <div class="tabs" id="tabs"></div>
   <div class="products-grid" id="productsGrid"></div>
-  <div class="no-results hidden" id="noResults">找不到符合的商品 🌸</div>
+  <div class="no-results hidden" id="noResults">找不到符合的商品</div>
 
-  <!-- Cart -->
-  <div class="section-title"><h2>購物清單 <span class="count-badge" id="cartCount">0</span></h2></div>
-  <div class="cart-section">
+  <div class="section-title" id="cartTop"><h2>購物清單</h2></div>
+  <div class="box">
+    <div class="cart-type hidden" id="cartType"></div>
     <div id="cartEmpty" class="cart-empty">尚未加入任何商品</div>
     <div id="cartItems"></div>
-    <div id="cartTotalRow" class="cart-total hidden">
-      <span>總計</span>
-      <span class="total-price" id="cartTotal">NT$ 0</span>
-    </div>
+    <div id="sum" class="sum hidden"></div>
   </div>
 
-  <!-- Buyer Info -->
   <div class="section-title"><h2>訂購資訊</h2></div>
-  <div class="form-section">
+  <form id="orderForm" class="box" novalidate>
     <div class="form-grid">
-      <div class="form-group">
-        <label>姓名 *</label>
-        <input type="text" id="buyerName" placeholder="請輸入真實姓名">
+      <div class="fg" id="g-name"><label for="buyerName">姓名 *（取貨需與證件相同）</label><input id="buyerName" autocomplete="name"><span class="err">請填寫姓名</span></div>
+      <div class="fg" id="g-phone"><label for="buyerPhone">手機 *</label><input id="buyerPhone" type="tel" inputmode="tel" placeholder="0912345678" autocomplete="tel"><span class="err">請填寫 09 開頭的 10 碼手機</span></div>
+      <div class="fg full" id="g-line"><label for="buyerLine">LINE 名稱或 ID *</label><input id="buyerLine" placeholder="方便我們在 LINE 找到您"><span class="err">請填寫 LINE 名稱或 ID</span></div>
+      <div class="fg full">
+        <span class="legend">出貨方式 *</span>
+        <div class="ship" id="shipOpts" role="radiogroup" aria-label="出貨方式"></div>
+        <span class="err" id="shipErr">請選擇出貨方式</span>
       </div>
-      <div class="form-group">
-        <label>聯絡電話 *</label>
-        <input type="tel" id="buyerPhone" placeholder="09xx-xxxxxx">
-      </div>
-      <div class="form-group full">
-        <label>LINE ID *</label>
-        <input type="text" id="buyerLine" placeholder="請輸入您的 LINE ID（必填）">
-      </div>
-      <div class="form-group full">
-        <label>收貨地址 *</label>
-        <input type="text" id="buyerAddr" placeholder="縣市 + 詳細地址">
-      </div>
-      <div class="form-group full">
-        <label>備註（色號、特殊需求等）</label>
-        <textarea id="buyerNote" placeholder="例：暈染膠請選01~06號、甲油彩膠需要001~010…"></textarea>
-      </div>
+      <div class="fg full hidden" id="g-addr"><label for="buyerAddr">郵寄地址 *</label><input id="buyerAddr" placeholder="郵遞區號＋縣市＋詳細地址" autocomplete="street-address"><span class="err">請填寫郵寄地址</span></div>
+      <div class="fg full"><label for="buyerNote">備註（選填）</label><textarea id="buyerNote" placeholder="其他需求可以寫在這裡"></textarea></div>
     </div>
-  </div>
+  </form>
 
-  <div style="text-align:center; margin-bottom:24px; font-size:14px; line-height:2; color:#666; background:#fffcf7; border:1.5px solid #e8e0d8; border-radius:10px; padding:18px 24px;">
-    感謝您參加 No.9 夏季團購！<br>
-    請務必加入店主官方 LINE：<strong style="color:#c45f4a;">@096ycodq</strong>，<br>
-    我們將透過 LINE 盡快與您確認訂單，<br>
-    若因未加入官方 LINE 致無法確認訂單將予取消，謝謝 🌸<br><br>
-    再次提醒團購統一出貨日為 <strong style="color:#c45f4a;">2026/7/9</strong>。<br>
-    出貨方式將以 LINE 確認（運費需自行負擔）：<br>
-    <strong>7-11 賣貨便 ・ 全家好賣+ ・ 郵局</strong>
+  <button class="submit-btn" id="submitBtn">確認送出訂單</button>
+
+  <div id="histWrap" class="hidden">
+    <div class="section-title" style="margin-top:40px"><h2>這支手機的訂單紀錄</h2></div>
+    <div class="box hist" id="hist"></div>
   </div>
-  <button class="submit-btn" onclick="submitOrder()">✨ 確認送出訂單 ✨</button>
 </div>
 
-<!-- Success Modal -->
+<footer>蘊穎美學 · 官方 LINE <span id="lineIdTxt"></span><br>付款方式：銀行轉帳（先匯款後出貨）· 出貨：7-11 賣貨便、全家好賣＋、郵局</footer>
+
+<div class="bar" id="bar"><span class="bt" id="barTxt"></span><button id="barBtn">去結帳</button></div>
+
 <div class="modal-overlay" id="successModal">
-  <div class="modal">
-    <div class="emoji">🎉</div>
-    <h2>訂單已送出！</h2>
-    <p>感謝您參加 No.9 夏季團購！<br>
-    我們將盡快與您確認訂單，<br>
-    統一出貨日為 <strong>2026/7/9</strong>。<br><br>
-    如有問題請透過 LINE<br>
-    <strong>@096ycodq</strong> 聯絡店主，謝謝 🌸</p>
-    <button class="modal-close" onclick="closeModal()">好的，了解！</button>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <h2 id="mTitle">訂單已建立</h2>
+    <p class="no">訂單編號 <b id="mNo"></b></p>
+    <div class="warn hidden" id="mWarn">還差一步：請按下方綠色按鈕，把訂單傳到官方 LINE，才算完成下單。</div>
+    <a class="line-btn" id="mLine" href="#" target="_blank" rel="noopener">傳送訂單到官方 LINE</a>
+    <ol id="mSteps"></ol>
+    <pre id="mText"></pre>
+    <button class="ghost" id="mCopy">複製訂單內容</button>
+    <button class="ghost" id="mClose">完成，回到商品頁</button>
   </div>
 </div>
+
+<div class="modal-overlay" id="cardView">
+  <div class="modal cv" role="dialog" aria-modal="true" aria-labelledby="cvTitle">
+    <h2 id="cvTitle"></h2>
+    <div id="cvImgs"></div>
+    <button class="ghost" id="cvClose">關閉</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-const PRODUCTS = [
-  // 底膠/上層膠
-  {id:'NO9002',name:'No.9甲油底膠',sale:175,orig:300,cat:'底膠/上層膠'},
-  {id:'NO9004',name:'No.9甲油免除上層膠',sale:175,orig:300,cat:'底膠/上層膠'},
-  {id:'NO9009',name:'No.9甲油暈染膠-透明',sale:175,orig:300,cat:'底膠/上層膠'},
-  {id:'NO9010',name:'No.9甲片黏著底膠',sale:175,orig:300,cat:'底膠/上層膠'},
-  {id:'',name:'No.9免清不沾粉霧面 10ml',sale:175,orig:300,cat:'底膠/上層膠'},
-  {id:'',name:'No.9免清鏡面粉上層 8ml',sale:155,orig:280,cat:'底膠/上層膠'},
-  {id:'',name:'No.9甲油激亮鏡面上層 10ml (T2)',sale:175,orig:300,cat:'底膠/上層膠'},
-  {id:'',name:'No.9甲油免清上層 10ml (T3)',sale:175,orig:300,cat:'底膠/上層膠'},
-  {id:'',name:'No.9色鉛筆霧面上層 10ml(M4)',sale:175,orig:300,cat:'底膠/上層膠'},
-  // 建構膠
-  {id:'NO9003',name:'No.9甲油建構膠',sale:175,orig:300,cat:'建構膠'},
-  {id:'NO9001',name:'No.9軟糖膠-果凍黑15g',sale:240,orig:360,cat:'建構膠'},
-  {id:'NO9005',name:'No.9軟糖膠-透明15g',sale:240,orig:360,cat:'建構膠'},
-  {id:'',name:'No.9新色軟糖膠-15g (白/珍珠白/5~11號)',sale:240,orig:360,cat:'建構膠'},
-  {id:'',name:'No.9軟糖膠花窗印章',sale:200,orig:330,cat:'建構膠'},
-  {id:'NO9006',name:'No.9免清建構上層50ml-稠',sale:700,orig:1000,cat:'建構膠'},
-  {id:'NO9007',name:'No.9新款透明延長建構膠-稀50ml',sale:500,orig:1000,cat:'建構膠'},
-  {id:'NO9008',name:'No.9新款透明延長建構膠-稠50ml',sale:500,orig:1000,cat:'建構膠'},
-  {id:'NO9014',name:'No.9免清建構上層50ml-稀',sale:700,orig:1000,cat:'建構膠'},
-  {id:'',name:'No.9免清建構上層50ml-適中',sale:700,orig:1000,cat:'建構膠'},
-  {id:'',name:'No.9有色延長建構膠 25ml 01~05號',sale:245,orig:385,cat:'建構膠'},
-  // 彩膠/貓眼
-  {id:'NO9G001~66',name:'No.9甲油彩膠001~75 (單瓶)',sale:150,orig:250,cat:'彩膠/貓眼'},
-  {id:'NO9F01~05',name:'No.9幻彩2D磁石膠01~05 (單瓶)',sale:240,orig:310,cat:'彩膠/貓眼'},
-  {id:'NO9F06~10',name:'No.9白瓷貓眼膠06~10 (單瓶)',sale:240,orig:350,cat:'彩膠/貓眼'},
-  {id:'NO9F11~15',name:'No.9精靈系貓眼膠11~15 (單瓶)',sale:240,orig:350,cat:'彩膠/貓眼'},
-  {id:'NO9F16~20',name:'No.9乾燥玫瑰碎鑽貓眼16~20 (單瓶)',sale:240,orig:350,cat:'彩膠/貓眼'},
-  {id:'',name:'No.9玻璃珠貓眼21~30 (單瓶)',sale:240,orig:350,cat:'彩膠/貓眼'},
-  {id:'NO9ML01~04',name:'No.9白月光貓眼膠01~04 (單瓶)',sale:240,orig:350,cat:'彩膠/貓眼'},
-  {id:'',name:'No.9碎鑽膠1~12 (單瓶)',sale:220,orig:270,cat:'彩膠/貓眼'},
-  {id:'',name:'No.9璀璨金沙膠01~12 (單瓶)',sale:170,orig:300,cat:'彩膠/貓眼'},
-  {id:'',name:'No.9金箔膠01~12 (單瓶)',sale:170,orig:300,cat:'彩膠/貓眼'},
-  {id:'',name:'No.9甲油鉑金膠P01~P07 黑瓶',sale:150,orig:250,cat:'彩膠/貓眼'},
-  {id:'',name:'No.9人魚膠01~08 (單瓶)',sale:170,orig:300,cat:'彩膠/貓眼'},
-  {id:'',name:'No.9礦彩肌理膠01~12 (單瓶)',sale:175,orig:305,cat:'彩膠/貓眼'},
-  {id:'',name:'No.9極光貝殼膏01~10 (單瓶)',sale:185,orig:315,cat:'彩膠/貓眼'},
-  {id:'',name:'No.9調色盤彩繪膠01~07 (單瓶)',sale:165,orig:295,cat:'彩膠/貓眼'},
-  {id:'',name:'No.9 罐裝彩膠1-120色',sale:165,orig:295,cat:'彩膠/貓眼'},
-  {id:'',name:'No.9 3D造型雕花膠 1-16號',sale:165,orig:295,cat:'彩膠/貓眼'},
-  // 暈染/拉絲
-  {id:'NO9INK01~12',name:'No.9暈染液01~12 (單瓶)',sale:150,orig:280,cat:'暈染/拉絲'},
-  {id:'',name:'No.9暈染液13~24 (單瓶)',sale:150,orig:280,cat:'暈染/拉絲'},
-  {id:'NO9029',name:'No.9免清拉絲膠 5g (黑)',sale:165,orig:280,cat:'暈染/拉絲'},
-  {id:'NO9030',name:'No.9免清拉絲膠 5g (白)',sale:165,orig:280,cat:'暈染/拉絲'},
-  {id:'',name:'No.9免清拉絲膠 5g (金)',sale:165,orig:280,cat:'暈染/拉絲'},
-  {id:'',name:'No.9免清拉絲膠 5g (銀)',sale:165,orig:280,cat:'暈染/拉絲'},
-  // 套組
-  {id:'NO9INKSET',name:'No.9暈染液12色套組 1-12號',sale:1440,orig:3360,cat:'套組'},
-  {id:'',name:'No.9暈染液12色套組 13-24號',sale:1440,orig:3360,cat:'套組'},
-  {id:'',name:'No.9碎鑽膠12色套組',sale:2640,orig:3880,cat:'套組'},
-  {id:'',name:'No.9璀璨金沙膠12色套組',sale:2040,orig:3160,cat:'套組'},
-  {id:'',name:'No.9金箔膠12色套組',sale:2040,orig:3160,cat:'套組'},
-  {id:'',name:'No.9人魚膠8色套組',sale:1380,orig:2100,cat:'套組'},
-  {id:'',name:'No.9礦彩肌理膠套組',sale:2100,orig:3660,cat:'套組'},
-  {id:'',name:'No.9極光貝殼膏套組',sale:1850,orig:3150,cat:'套組'},
-  {id:'',name:'No.9調色盤彩繪膠套組',sale:1155,orig:2065,cat:'套組'},
-  {id:'NO9SPRAY00',name:'No.9噴繪膠套組',sale:2950,orig:3360,cat:'套組'},
-  {id:'',name:'No.9 36色甲油膠套組(春暖花開)',sale:3980,orig:null,cat:'套組'},
-  {id:'',name:'No.9 16色貓眼膠套組',sale:3180,orig:null,cat:'套組'},
-  {id:'',name:'No.9 12色冬季貓眼套組',sale:2385,orig:null,cat:'套組'},
-  {id:'',name:'No.9 美肌裸色10色套組(含色卡)',sale:1500,orig:2500,cat:'套組'},
-  {id:'',name:'No.9 24色萬用鏡面粉',sale:1280,orig:2400,cat:'套組'},
-  {id:'',name:'No.9水晶石貓眼限量套組（贈色卡／環型磁鐵／9色彩虹鏡面粉）',sale:3180,orig:null,cat:'套組'},
-  {id:'',name:'No.9 Candy半透色36色套組（贈乾燥花／色卡）',sale:3980,orig:null,cat:'套組'},
-  {id:'NO9PEN',name:'No.9凝膠筆套組9支',sale:350,orig:520,cat:'套組'},
-  // 機器/工具
-  {id:'NO9M01',name:'No.9充電磨甲機',sale:3600,orig:7200,cat:'機器/工具'},
-  {id:'NO9M02',name:'No.9充電式混波燈',sale:990,orig:1200,cat:'機器/工具'},
-  {id:'NO9M03',name:'No.9凝膠手持燈3W',sale:210,orig:320,cat:'機器/工具'},
-  {id:'NO9M04',name:'No.9桌上型感應式凝膠燈24W',sale:350,orig:580,cat:'機器/工具'},
-  {id:'NO9SPRAY',name:'No.9噴槍',sale:1800,orig:2600,cat:'機器/工具'},
-  {id:'',name:'No.9凝膠筆(圓/平/圓建構)',sale:225,orig:320,cat:'機器/工具'},
-  {id:'',name:'No.9 6款筆',sale:255,orig:350,cat:'機器/工具'},
-  {id:'',name:'No.9水彩筆',sale:310,orig:450,cat:'機器/工具'},
-  {id:'NO9011',name:'No.9固態甲片黏著膠15ml',sale:165,orig:260,cat:'機器/工具'},
-  {id:'NO9012',name:'No.9固態甲片黏著膠30ml',sale:265,orig:350,cat:'機器/工具'},
-  {id:'NO9017',name:'No.9免清固態罐裝黏鑽膠20g',sale:235,orig:330,cat:'機器/工具'},
-  {id:'',name:'No.9針型黏鑽膠 8ml',sale:165,orig:280,cat:'機器/工具'},
-  {id:'NO9019',name:'No.9筆刷護理凝露23ml',sale:165,orig:290,cat:'機器/工具'},
-  {id:'',name:'No.9洗筆凝露60ml',sale:205,orig:330,cat:'機器/工具'},
-  {id:'',name:'No.9平衡劑',sale:175,orig:250,cat:'機器/工具'},
-  {id:'',name:'No.9稀釋液',sale:185,orig:315,cat:'機器/工具'},
-  {id:'',name:'No.9波浪膠8ml',sale:175,orig:280,cat:'機器/工具'},
-  {id:'',name:'No.9石紋龜裂液(黑/白)',sale:150,orig:250,cat:'機器/工具'},
-  {id:'',name:'No.9香氛指緣精油 8ml',sale:170,orig:320,cat:'機器/工具'},
-  {id:'',name:'No.9指緣軟化劑 8ml',sale:135,orig:255,cat:'機器/工具'},
-  {id:'',name:'No.9金屬膠(銀)',sale:205,orig:360,cat:'機器/工具'},
-  {id:'',name:'No.9溢膠神器',sale:85,orig:null,cat:'機器/工具'},
-  {id:'',name:'No.9俄式雙頭鋼推',sale:215,orig:390,cat:'機器/工具'},
-  {id:'',name:'No.9甘皮剪',sale:420,orig:580,cat:'機器/工具'},
-  {id:'',name:'No.9卸甲磨頭 (C~3XC)',sale:320,orig:500,cat:'機器/工具'},
-  {id:'',name:'No.9保養磨頭系列(1-10號)',sale:205,orig:325,cat:'機器/工具'},
-  {id:'',name:'No.9水晶筆-8號',sale:740,orig:1100,cat:'機器/工具'},
-  {id:'',name:'No.9 鋼板轉印膠',sale:820,orig:1240,cat:'機器/工具'},
-  // 耗材
-  {id:'',name:'No.9水晶磨棒100/100 (單支)',sale:45,orig:85,cat:'耗材'},
-  {id:'',name:'No.9水晶磨棒100/100 (25支裝)',sale:1125,orig:2125,cat:'耗材'},
-  {id:'',name:'No.9水晶磨棒150/150 (單支)',sale:45,orig:85,cat:'耗材'},
-  {id:'',name:'No.9水晶磨棒150/150 (25支裝)',sale:1125,orig:2125,cat:'耗材'},
-  {id:'',name:'No.9水晶磨棒180/180 (單支)',sale:45,orig:85,cat:'耗材'},
-  {id:'',name:'No.9水晶磨棒180/180 (25支裝)',sale:1125,orig:2125,cat:'耗材'},
-  {id:'',name:'No.9海綿拋棒100/180 (單支)',sale:50,orig:100,cat:'耗材'},
-  {id:'',name:'No.9海綿拋棒100/180 (10支裝)',sale:500,orig:1000,cat:'耗材'},
-  {id:'',name:'No.9真甲磨棒(單支)',sale:30,orig:45,cat:'耗材'},
-  {id:'',name:'No.9真甲磨棒(50支)',sale:850,orig:1600,cat:'耗材'},
-  {id:'',name:'No.9穿戴甲盒裝甲片01~04',sale:235,orig:390,cat:'耗材'},
-  {id:'WNP05~06',name:'No.9穿戴甲盒裝甲片05~06',sale:335,orig:540,cat:'耗材'},
-  {id:'WNP07~08',name:'No.9穿戴甲盒裝甲片07~08',sale:235,orig:390,cat:'耗材'},
-  {id:'',name:'No.9俄式3秒長梯甲片',sale:265,orig:385,cat:'耗材'},
-  {id:'',name:'No.9俄式3秒長尖甲片',sale:265,orig:385,cat:'耗材'},
-  {id:'',name:'No.9俄式延長甲模',sale:365,orig:485,cat:'耗材'},
+{
+// ====== 網站設定 ======
+const CONFIG = {
+  shopName: '蘊穎美學',
+  lineId: '@096ycodq',
+  // Google 試算表後台網址（照「設定教學」部署後貼上）。
+  // 有填：團購日期、商品、價格都從試算表讀取，訂單也存回試算表。
+  // 沒填：使用下方的備用設定與商品清單，訂單只透過 LINE 傳送。
+  endpoint: ''
+};
+// 備用設定（試算表讀不到時才用）
+let S = { gbName: 'No.9 團購', gbStart: '', gbEnd: '', gbShip: '', normalShip: '確認收款後約 3–5 個工作天出貨', postFee: 60 };
+// 備用商品清單：gb = 團購價，price = 一般價，opts = 色號選項（逗號分隔，01-12 代表 01 到 12；「自填」= 讓客人自己輸入），img = 色卡圖片
+let PRODUCTS = [
+  {id:"NO9002",name:"No.9甲油底膠",cat:"底膠/上層膠",gb:175,price:300},
+  {id:"NO9004",name:"No.9甲油免除上層膠",cat:"底膠/上層膠",gb:175,price:300},
+  {id:"NO9009",name:"No.9甲油暈染膠-透明",cat:"底膠/上層膠",gb:175,price:300},
+  {id:"NO9010",name:"No.9甲片黏著底膠",cat:"底膠/上層膠",gb:175,price:300},
+  {id:"",name:"No.9免清不沾粉霧面 10ml",cat:"底膠/上層膠",gb:175,price:300},
+  {id:"",name:"No.9免清鏡面粉上層 8ml",cat:"底膠/上層膠",gb:155,price:280},
+  {id:"",name:"No.9甲油激亮鏡面上層 10ml (T2)",cat:"底膠/上層膠",gb:175,price:300},
+  {id:"",name:"No.9甲油免清上層 10ml (T3)",cat:"底膠/上層膠",gb:175,price:300},
+  {id:"",name:"No.9色鉛筆霧面上層 10ml(M4)",cat:"底膠/上層膠",gb:175,price:300},
+  {id:"NO9003",name:"No.9甲油建構膠",cat:"建構膠",gb:175,price:300},
+  {id:"NO9001",name:"No.9軟糖膠-果凍黑15g",cat:"建構膠",gb:240,price:360},
+  {id:"NO9005",name:"No.9軟糖膠-透明15g",cat:"建構膠",gb:240,price:360},
+  {id:"",name:"No.9新色軟糖膠-15g (白/珍珠白/5~11號)",cat:"建構膠",gb:240,price:360,opts:"白,珍珠白,5-11"},
+  {id:"",name:"No.9軟糖膠花窗印章",cat:"建構膠",gb:200,price:330},
+  {id:"NO9006",name:"No.9免清建構上層50ml-稠",cat:"建構膠",gb:700,price:1000},
+  {id:"NO9007",name:"No.9新款透明延長建構膠-稀50ml",cat:"建構膠",gb:500,price:1000},
+  {id:"NO9008",name:"No.9新款透明延長建構膠-稠50ml",cat:"建構膠",gb:500,price:1000},
+  {id:"NO9014",name:"No.9免清建構上層50ml-稀",cat:"建構膠",gb:700,price:1000},
+  {id:"",name:"No.9免清建構上層50ml-適中",cat:"建構膠",gb:700,price:1000},
+  {id:"",name:"No.9有色延長建構膠 25ml 01~05號",cat:"建構膠",gb:245,price:385,opts:"01-05"},
+  {id:"NO9G001~66",name:"No.9甲油彩膠001~75 (單瓶)",cat:"彩膠/貓眼",gb:150,price:250,opts:"001-75"},
+  {id:"NO9F01~05",name:"No.9幻彩2D磁石膠01~05 (單瓶)",cat:"彩膠/貓眼",gb:240,price:310,opts:"01-05"},
+  {id:"NO9F06~10",name:"No.9白瓷貓眼膠06~10 (單瓶)",cat:"彩膠/貓眼",gb:240,price:350,opts:"06-10"},
+  {id:"NO9F11~15",name:"No.9精靈系貓眼膠11~15 (單瓶)",cat:"彩膠/貓眼",gb:240,price:350,opts:"11-15"},
+  {id:"NO9F16~20",name:"No.9乾燥玫瑰碎鑽貓眼16~20 (單瓶)",cat:"彩膠/貓眼",gb:240,price:350,opts:"16-20"},
+  {id:"",name:"No.9玻璃珠貓眼21~30 (單瓶)",cat:"彩膠/貓眼",gb:240,price:350,opts:"21-30"},
+  {id:"NO9ML01~04",name:"No.9白月光貓眼膠01~04 (單瓶)",cat:"彩膠/貓眼",gb:240,price:350,opts:"01-04"},
+  {id:"",name:"No.9碎鑽膠1~12 (單瓶)",cat:"彩膠/貓眼",gb:220,price:270,opts:"1-12"},
+  {id:"",name:"No.9璀璨金沙膠01~12 (單瓶)",cat:"彩膠/貓眼",gb:170,price:300,opts:"01-12"},
+  {id:"",name:"No.9金箔膠01~12 (單瓶)",cat:"彩膠/貓眼",gb:170,price:300,opts:"01-12"},
+  {id:"",name:"No.9甲油鉑金膠P01~P07 黑瓶",cat:"彩膠/貓眼",gb:150,price:250,opts:"P01-P07"},
+  {id:"",name:"No.9人魚膠01~08 (單瓶)",cat:"彩膠/貓眼",gb:170,price:300,opts:"01-08"},
+  {id:"",name:"No.9礦彩肌理膠01~12 (單瓶)",cat:"彩膠/貓眼",gb:175,price:305,opts:"01-12"},
+  {id:"",name:"No.9極光貝殼膏01~10 (單瓶)",cat:"彩膠/貓眼",gb:185,price:315,opts:"01-10"},
+  {id:"",name:"No.9調色盤彩繪膠01~07 (單瓶)",cat:"彩膠/貓眼",gb:165,price:295,opts:"01-07"},
+  {id:"",name:"No.9 罐裝彩膠1-120色",cat:"彩膠/貓眼",gb:165,price:295,opts:"1-120"},
+  {id:"",name:"No.9 3D造型雕花膠 1-16號",cat:"彩膠/貓眼",gb:165,price:295,opts:"1-16"},
+  {id:"NO9INK01~12",name:"No.9暈染液01~12 (單瓶)",cat:"暈染/拉絲",gb:150,price:280,opts:"01-12"},
+  {id:"",name:"No.9暈染液13~24 (單瓶)",cat:"暈染/拉絲",gb:150,price:280,opts:"13-24"},
+  {id:"NO9029",name:"No.9免清拉絲膠 5g (黑)",cat:"暈染/拉絲",gb:165,price:280},
+  {id:"NO9030",name:"No.9免清拉絲膠 5g (白)",cat:"暈染/拉絲",gb:165,price:280},
+  {id:"",name:"No.9免清拉絲膠 5g (金)",cat:"暈染/拉絲",gb:165,price:280},
+  {id:"",name:"No.9免清拉絲膠 5g (銀)",cat:"暈染/拉絲",gb:165,price:280},
+  {id:"NO9INKSET",name:"No.9暈染液12色套組 1-12號",cat:"套組",gb:1440,price:3360},
+  {id:"",name:"No.9暈染液12色套組 13-24號",cat:"套組",gb:1440,price:3360},
+  {id:"",name:"No.9碎鑽膠12色套組",cat:"套組",gb:2640,price:3880},
+  {id:"",name:"No.9璀璨金沙膠12色套組",cat:"套組",gb:2040,price:3160},
+  {id:"",name:"No.9金箔膠12色套組",cat:"套組",gb:2040,price:3160},
+  {id:"",name:"No.9人魚膠8色套組",cat:"套組",gb:1380,price:2100},
+  {id:"",name:"No.9礦彩肌理膠套組",cat:"套組",gb:2100,price:3660},
+  {id:"",name:"No.9極光貝殼膏套組",cat:"套組",gb:1850,price:3150},
+  {id:"",name:"No.9調色盤彩繪膠套組",cat:"套組",gb:1155,price:2065},
+  {id:"NO9SPRAY00",name:"No.9噴繪膠套組",cat:"套組",gb:2950,price:3360},
+  {id:"",name:"No.9 36色甲油膠套組(春暖花開)",cat:"套組",gb:3980,price:3980},
+  {id:"",name:"No.9 16色貓眼膠套組",cat:"套組",gb:3180,price:3180},
+  {id:"",name:"No.9 12色冬季貓眼套組",cat:"套組",gb:2385,price:2385},
+  {id:"",name:"No.9 美肌裸色10色套組(含色卡)",cat:"套組",gb:1500,price:2500},
+  {id:"",name:"No.9 24色萬用鏡面粉",cat:"套組",gb:1280,price:2400},
+  {id:"",name:"No.9水晶石貓眼限量套組（贈色卡／環型磁鐵／9色彩虹鏡面粉）",cat:"套組",gb:3180,price:3180},
+  {id:"",name:"No.9 Candy半透色36色套組（贈乾燥花／色卡）",cat:"套組",gb:3980,price:3980},
+  {id:"NO9PEN",name:"No.9凝膠筆套組9支",cat:"套組",gb:350,price:520},
+  {id:"NO9M01",name:"No.9充電磨甲機",cat:"機器/工具",gb:3600,price:7200},
+  {id:"NO9M02",name:"No.9充電式混波燈",cat:"機器/工具",gb:990,price:1200},
+  {id:"NO9M03",name:"No.9凝膠手持燈3W",cat:"機器/工具",gb:210,price:320},
+  {id:"NO9M04",name:"No.9桌上型感應式凝膠燈24W",cat:"機器/工具",gb:350,price:580},
+  {id:"NO9SPRAY",name:"No.9噴槍",cat:"機器/工具",gb:1800,price:2600},
+  {id:"",name:"No.9凝膠筆(圓/平/圓建構)",cat:"機器/工具",gb:225,price:320,opts:"圓,平,圓建構"},
+  {id:"",name:"No.9 6款筆",cat:"機器/工具",gb:255,price:350},
+  {id:"",name:"No.9水彩筆",cat:"機器/工具",gb:310,price:450},
+  {id:"NO9011",name:"No.9固態甲片黏著膠15ml",cat:"機器/工具",gb:165,price:260},
+  {id:"NO9012",name:"No.9固態甲片黏著膠30ml",cat:"機器/工具",gb:265,price:350},
+  {id:"NO9017",name:"No.9免清固態罐裝黏鑽膠20g",cat:"機器/工具",gb:235,price:330},
+  {id:"",name:"No.9針型黏鑽膠 8ml",cat:"機器/工具",gb:165,price:280},
+  {id:"NO9019",name:"No.9筆刷護理凝露23ml",cat:"機器/工具",gb:165,price:290},
+  {id:"",name:"No.9洗筆凝露60ml",cat:"機器/工具",gb:205,price:330},
+  {id:"",name:"No.9平衡劑",cat:"機器/工具",gb:175,price:250},
+  {id:"",name:"No.9稀釋液",cat:"機器/工具",gb:185,price:315},
+  {id:"",name:"No.9波浪膠8ml",cat:"機器/工具",gb:175,price:280},
+  {id:"",name:"No.9石紋龜裂液(黑/白)",cat:"機器/工具",gb:150,price:250,opts:"黑,白"},
+  {id:"",name:"No.9香氛指緣精油 8ml",cat:"機器/工具",gb:170,price:320},
+  {id:"",name:"No.9指緣軟化劑 8ml",cat:"機器/工具",gb:135,price:255},
+  {id:"",name:"No.9金屬膠(銀)",cat:"機器/工具",gb:205,price:360},
+  {id:"",name:"No.9溢膠神器",cat:"機器/工具",gb:85,price:85},
+  {id:"",name:"No.9俄式雙頭鋼推",cat:"機器/工具",gb:215,price:390},
+  {id:"",name:"No.9甘皮剪",cat:"機器/工具",gb:420,price:580},
+  {id:"",name:"No.9卸甲磨頭 (C~3XC)",cat:"機器/工具",gb:320,price:500,opts:"自填"},
+  {id:"",name:"No.9保養磨頭系列(1-10號)",cat:"機器/工具",gb:205,price:325,opts:"1-10"},
+  {id:"",name:"No.9水晶筆-8號",cat:"機器/工具",gb:740,price:1100},
+  {id:"",name:"No.9 鋼板轉印膠",cat:"機器/工具",gb:820,price:1240},
+  {id:"",name:"No.9水晶磨棒100/100 (單支)",cat:"耗材",gb:45,price:85},
+  {id:"",name:"No.9水晶磨棒100/100 (25支裝)",cat:"耗材",gb:1125,price:2125},
+  {id:"",name:"No.9水晶磨棒150/150 (單支)",cat:"耗材",gb:45,price:85},
+  {id:"",name:"No.9水晶磨棒150/150 (25支裝)",cat:"耗材",gb:1125,price:2125},
+  {id:"",name:"No.9水晶磨棒180/180 (單支)",cat:"耗材",gb:45,price:85},
+  {id:"",name:"No.9水晶磨棒180/180 (25支裝)",cat:"耗材",gb:1125,price:2125},
+  {id:"",name:"No.9海綿拋棒100/180 (單支)",cat:"耗材",gb:50,price:100},
+  {id:"",name:"No.9海綿拋棒100/180 (10支裝)",cat:"耗材",gb:500,price:1000},
+  {id:"",name:"No.9真甲磨棒(單支)",cat:"耗材",gb:30,price:45},
+  {id:"",name:"No.9真甲磨棒(50支)",cat:"耗材",gb:850,price:1600},
+  {id:"",name:"No.9穿戴甲盒裝甲片01~04",cat:"耗材",gb:235,price:390,opts:"01-04"},
+  {id:"WNP05~06",name:"No.9穿戴甲盒裝甲片05~06",cat:"耗材",gb:335,price:540,opts:"05-06"},
+  {id:"WNP07~08",name:"No.9穿戴甲盒裝甲片07~08",cat:"耗材",gb:235,price:390,opts:"07-08"},
+  {id:"",name:"No.9俄式3秒長梯甲片",cat:"耗材",gb:265,price:385},
+  {id:"",name:"No.9俄式3秒長尖甲片",cat:"耗材",gb:265,price:385},
+  {id:"",name:"No.9俄式延長甲模",cat:"耗材",gb:365,price:485}
 ];
+const CATS = [['all','全部'],['底膠/上層膠','底膠/上層膠'],['建構膠','建構膠'],['彩膠/貓眼','彩膠/貓眼'],['暈染/拉絲','暈染/拉絲'],['套組','套組'],['機器/工具','機器/工具'],['耗材','耗材/磨棒']];
 
-// qty map
-const qtyMap = {};
-const cart = {};
-let currentCat = 'all';
-let currentSearch = '';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => 'NT$ ' + Number(n).toLocaleString();
+const load = (k,d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch(e) { return d } };
+const save = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch(e) {} };
+const toast = (m, ms=2200) => { const t=$('toast'); t.textContent=m; t.style.display='block'; clearTimeout(toast.h); toast.h=setTimeout(()=>t.style.display='none',ms) };
+const pad = n => String(n).padStart(2,'0');
+const today = () => { const d=new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}` };
+const md = s => s ? s.slice(5).replace(/^0/,'').replace('-0','-').replace('-','/') : '';
+
+// 色號選項：「01-12, 白, P01-P07」→ 展開成下拉選單；「自填」→ 讓客人輸入
+const expandOpts = str => String(str || '').split(/[,，、\n]/).map(t => t.trim()).filter(Boolean).flatMap(t => {
+  const m = t.match(/^([A-Za-z]*)(\d+)\s*[-~]\s*([A-Za-z]*)(\d+)$/);
+  if (!m || (m[3] && m[3] !== m[1])) return [t];
+  const a = +m[2], b = +m[4], w = m[2].length;
+  if (b < a || b - a > 300) return [t];
+  return Array.from({length: b - a + 1}, (_, k) => m[1] + String(a + k).padStart(w, '0'));
+});
+const optsOf = p => p.opts === '自填' ? 'free' : expandOpts(p.opts);
+// 色卡圖片：Google 雲端硬碟分享連結、完整網址，或放在網站「色卡」資料夾的檔名；多張用逗號分隔
+const imgsOf = p => String(p.img || '').split(/[,，\s]+/).filter(Boolean).map(u => {
+  const id = (u.match(/\/d\/([\w-]{20,})/) || u.match(/[?&]id=([\w-]{20,})/) || [])[1];
+  return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w1600` : /^https?:\/\//.test(u) ? u : '色卡/' + u;
+});
+
+let cat = 'all', q = '', ship = '', type = 'normal';
+let cart = load('yy_cart', []);
+let hist = load('yy_orders', []);
+const qty = {};
+
+const gbActive = () => !!(S.gbStart && S.gbEnd && today() >= S.gbStart && today() <= S.gbEnd);
+const gbUpcoming = () => !!(S.gbStart && today() < S.gbStart);
+const findP = n => PRODUCTS.find(p => p.name === n);
+const priceOf = (p, t = type) => t === 'gb' ? (p.gb || p.price) : p.price;
+const SHIP = () => ({
+  '711': {n:'7-11 賣貨便', logo:'l711', tag:'7-11', s:'收款後傳賣場連結給您，在賣場選門市下單', f:'運費依賣貨便規定'},
+  'fm':  {n:'全家 好賣＋', logo:'lfm', tag:'全家', s:'收款後傳賣場連結給您，在賣場選門市下單', f:'運費依好賣＋規定'},
+  'post':{n:'郵局寄送', logo:'lpo', tag:'郵局', s:'寄到您填寫的地址', f:money(S.postFee)}
+});
+const shipWhen = t => t === 'gb' ? `團購統一 ${md(S.gbShip)} 出貨` : S.normalShip;
+
+function renderHead() {
+  $('lineIdTxt').textContent = CONFIG.lineId;
+  const on = gbActive();
+  if (!on && type === 'gb') type = 'normal';
+  $('heroEm').textContent = on ? (S.gbName.replace(/^No\.?9\s*/i,'') || '團購') : '線上訂購';
+  $('heroSub').textContent = on ? '團購進行中 · 團購價限時優惠' : '先匯款後出貨 · 7-11 · 全家 · 郵局';
+  $('pills').innerHTML = on
+    ? `<span class="pill">團購期間 <strong>${md(S.gbStart)} – ${md(S.gbEnd)}</strong></span><span class="pill">團購統一出貨 <strong>${md(S.gbShip)}</strong></span><span class="pill">急單可用一般價先出貨</span>`
+    : gbUpcoming() ? `<span class="pill">下次團購 <strong>${md(S.gbStart)} – ${md(S.gbEnd)}</strong></span><span class="pill">目前為一般價</span>`
+    : `<span class="pill">先匯款後出貨</span><span class="pill">官方 LINE <strong>${esc(CONFIG.lineId)}</strong></span>`;
+  $('notice').innerHTML = [
+    on ? `團購期間 ${md(S.gbStart)} – ${md(S.gbEnd)}，團購價訂單統一於 <strong>${md(S.gbShip)}</strong> 出貨，不提前出貨。急著用的話，請選「急單・一般價」，收款後先出貨。` : esc(S.normalShip) + '。',
+    `送出訂單後，請按「傳送訂單到官方 LINE」，我們會在 LINE 回覆匯款帳號。請先加入官方 LINE <strong>${esc(CONFIG.lineId)}</strong>。`,
+    '選 7-11 或全家：確認收款後我們會傳賣場連結給您，請在賣場選門市下單，並在備註填寫訂單編號，運費依賣場規定支付。',
+    `選郵局：運費 ${money(S.postFee)}，會加在訂單金額中一起匯款。`,
+    '彩膠、貓眼等有色號的商品，請在商品上填寫色號後再加入。'
+  ].map(s => '‧ ' + s).join('<br>');
+  $('modeWrap').classList.toggle('hidden', !on);
+  const modes = [['gb', `團購預購・團購價`, `統一 ${md(S.gbShip)} 出貨`], ['normal', '急單・一般價', S.normalShip]];
+  $('modes').innerHTML = modes.map(([k,t,s]) => `<button class="mode ${type===k?'on':''}" data-mode="${k}" aria-pressed="${type===k}"><b>${esc(t)}</b><small>${esc(s)}</small></button>`).join('');
+  $('cartType').classList.toggle('hidden', !on);
+  $('cartType').innerHTML = on ? `<span>訂購方式：<b>${type==='gb'?'團購預購・團購價':'急單・一般價'}</b>（${esc(shipWhen(type))}）</span><button data-mode="${type==='gb'?'normal':'gb'}">改成${type==='gb'?'急單・一般價':'團購預購'}</button>` : '';
+  const sh = SHIP();
+  $('shipOpts').innerHTML = Object.entries(sh).map(([k,s]) => `<label class="opt ${ship===k?'on':''}" data-k="${k}"><input type="radio" name="ship" value="${k}" ${ship===k?'checked':''}><span><span class="logo ${s.logo}">${s.tag}</span>${esc(s.n)}<small>${esc(s.s)}</small></span><span class="f">${esc(s.f)}</span></label>`).join('');
+}
+
+function renderTabs() {
+  const have = new Set(PRODUCTS.map(p => p.cat));
+  const list = CATS.filter(([k]) => k === 'all' || have.has(k)).concat([...have].filter(c => !CATS.some(([k]) => k === c)).map(c => [c,c]));
+  if (!list.some(([k]) => k === cat)) cat = 'all';
+  $('tabs').innerHTML = list.map(([k,l]) => `<button class="tab ${k===cat?'active':''}" data-cat="${esc(k)}">${esc(l)}</button>`).join('');
+}
+
+function specField(p, i) {
+  const o = optsOf(p);
+  if (o === 'free') return `<input class="spec" id="spec_${i}" placeholder="規格／色號（必填）" aria-label="${esc(p.name)} 規格">`;
+  if (!o.length) return '';
+  return `<select class="spec" id="spec_${i}" aria-label="${esc(p.name)} 色號"><option value="">請選擇色號（${o.length} 色）</option>${o.map(v => `<option>${esc(v)}</option>`).join('')}</select>`;
+}
 
 function renderProducts() {
-  const grid = document.getElementById('productsGrid');
-  const noRes = document.getElementById('noResults');
-  let filtered = PRODUCTS.filter(p => {
-    const matchCat = currentCat === 'all' || p.cat === currentCat;
-    const q = currentSearch.toLowerCase();
-    const matchSearch = !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
-    return matchCat && matchSearch;
-  });
-  if (!filtered.length) { grid.innerHTML=''; noRes.classList.remove('hidden'); return; }
-  noRes.classList.add('hidden');
-  grid.innerHTML = filtered.map((p, i) => {
-    const key = p.id || p.name;
-    const qty = qtyMap[key] || 0;
-    const inCart = cart[key] && cart[key].qty > 0;
-    return `<div class="product-card" data-key="${key}">
-      <div class="code">${p.id || '—'}</div>
-      <div class="name">${p.name}</div>
-      <div class="price-row">
-        <span class="price-sale">NT$ ${p.sale.toLocaleString()}</span>
-        ${p.orig ? `<span class="price-orig">NT$ ${p.orig.toLocaleString()}</span>` : ''}
-      </div>
+  const k = q.trim().toLowerCase(), on = gbActive();
+  const list = PRODUCTS.map((p,i) => ({p,i})).filter(({p}) => (cat==='all' || p.cat===cat) && (!k || p.name.toLowerCase().includes(k) || String(p.id).toLowerCase().includes(k)));
+  $('noResults').classList.toggle('hidden', list.length > 0);
+  $('productsGrid').innerHTML = list.map(({p,i}) => {
+    const n = cart.filter(c => c.n === p.name).reduce((a,c) => a + c.q, 0);
+    const hasGb = on && p.gb && p.gb < p.price;
+    const price = hasGb && type === 'gb'
+      ? `<span class="price-sale">${money(p.gb)}</span><span class="price-tag">團購價</span><span class="price-other">一般價 ${money(p.price)}</span>`
+      : hasGb ? `<span class="price-sale">${money(p.price)}</span><span class="price-other">團購價 ${money(p.gb)}</span>`
+      : `<span class="price-sale">${money(p.price)}</span>`;
+    return `<div class="product-card ${n?'in':''}">
+      <div class="code">${esc(p.id || '—')}</div>
+      <div class="name">${esc(p.name)}</div>
+      <div class="price-row">${price}</div>
+      ${specField(p, i)}
+      ${imgsOf(p).length ? `<button class="card-btn" data-card="${i}">看色卡</button>` : ''}
       <div class="qty-row">
-        <button class="qty-btn" onclick="changeQty('${key}',-1)">−</button>
-        <span class="qty-display" id="qty_${key}">${qty}</span>
-        <button class="qty-btn" onclick="changeQty('${key}',1)">+</button>
-        <button class="add-btn ${inCart?'added':''}" id="addbtn_${key}" onclick="addToCart('${key}')">
-          ${inCart ? '已加入 ✓' : '加入清單'}
-        </button>
+        <button class="qty-btn" data-dq="${i}" data-d="-1" aria-label="減少">−</button>
+        <span class="qty-display" id="qty_${i}">${qty[i] || 1}</span>
+        <button class="qty-btn" data-dq="${i}" data-d="1" aria-label="增加">+</button>
+        <button class="add-btn" data-add="${i}">加入清單</button>
       </div>
+      ${n ? `<span class="incart">已在清單中 ${n} 件</span>` : ''}
     </div>`;
   }).join('');
 }
 
-function changeQty(key, delta) {
-  qtyMap[key] = Math.max(0, (qtyMap[key]||0)+delta);
-  const el = document.getElementById('qty_'+key);
-  if(el) el.textContent = qtyMap[key];
-}
-
-function addToCart(key) {
-  const p = PRODUCTS.find(x=>(x.id||x.name)===key);
-  if(!p) return;
-  const qty = qtyMap[key]||1;
-  if(qty===0){ alert('請先選擇數量！'); return; }
-  cart[key] = {name:p.name, sale:p.sale, qty};
-  const btn = document.getElementById('addbtn_'+key);
-  if(btn){ btn.textContent='已加入 ✓'; btn.classList.add('added'); }
-  renderCart();
-}
-
-function cartChangeQty(key, delta) {
-  if(!cart[key]) return;
-  cart[key].qty = Math.max(1, cart[key].qty + delta);
-  qtyMap[key] = cart[key].qty;
-  const qtyEl = document.getElementById('qty_'+key);
-  if(qtyEl) qtyEl.textContent = cart[key].qty;
-  renderCart();
-}
+const totals = () => {
+  const sub = cart.reduce((a,c) => a + priceOf(findP(c.n)) * c.q, 0);
+  const fee = ship === 'post' ? Number(S.postFee) : 0;
+  return {sub, fee, total: sub + fee, count: cart.reduce((a,c) => a + c.q, 0)};
+};
 
 function renderCart() {
-  const items = Object.entries(cart).filter(([,v])=>v.qty>0);
-  const countEl = document.getElementById('cartCount');
-  countEl.textContent = items.length;
-  const empty = document.getElementById('cartEmpty');
-  const cartDiv = document.getElementById('cartItems');
-  const totalRow = document.getElementById('cartTotalRow');
-  if(!items.length){ empty.style.display='block'; cartDiv.innerHTML=''; totalRow.classList.add('hidden'); return; }
-  empty.style.display='none';
-  totalRow.classList.remove('hidden');
-  let total=0;
-  cartDiv.innerHTML = items.map(([key,v])=>{
-    const sub = v.sale*v.qty; total+=sub;
-    return `<div class="cart-item">
-      <div class="ci-name">${v.name}</div>
-      <div class="ci-qty-ctrl">
-        <button class="qty-btn" onclick="cartChangeQty('${key}',-1)">−</button>
-        <span class="ci-qty-num">${v.qty}</span>
-        <button class="qty-btn" onclick="cartChangeQty('${key}',1)">+</button>
-      </div>
-      <div class="ci-price">NT$ ${sub.toLocaleString()}</div>
-      <div class="ci-remove" onclick="removeCart('${key}')">✕</div>
-    </div>`;
-  }).join('');
-  document.getElementById('cartTotal').textContent = 'NT$ '+total.toLocaleString();
+  cart = cart.filter(c => findP(c.n));
+  save('yy_cart', cart);
+  const t = totals();
+  $('cartEmpty').classList.toggle('hidden', cart.length > 0);
+  $('sum').classList.toggle('hidden', !cart.length);
+  $('cartItems').innerHTML = cart.map((c,j) => `<div class="cart-item">
+    <div class="ci-name">${esc(c.n)}${c.spec ? `<span class="ci-spec">色號／規格：${esc(c.spec)}</span>` : ''}</div>
+    <div class="ci-qty"><button class="qty-btn" data-cq="${j}" data-d="-1" aria-label="減少">−</button><span class="qty-display">${c.q}</span><button class="qty-btn" data-cq="${j}" data-d="1" aria-label="增加">+</button></div>
+    <div class="ci-price">${money(priceOf(findP(c.n)) * c.q)}</div>
+    <button class="ci-remove" data-rm="${j}" aria-label="移除">✕</button>
+  </div>`).join('');
+  $('sum').innerHTML = `<span>商品小計（${t.count} 件${gbActive() ? '・' + (type==='gb'?'團購價':'一般價') : ''}）</span><span>${money(t.sub)}</span>
+    <span>運費</span><span>${ship==='post' ? money(t.fee) : ship ? SHIP()[ship].f : '依出貨方式'}</span>
+    <span class="t">應匯款金額</span><span class="tp">${money(t.total)}</span>`;
+  $('barTxt').textContent = `購物清單 ${t.count} 件 · ${money(t.total)}`;
+  $('bar').classList.toggle('show', cart.length > 0);
 }
 
-function removeCart(key) {
-  delete cart[key];
-  const btn = document.getElementById('addbtn_'+key);
-  if(btn){ btn.textContent='加入清單'; btn.classList.remove('added'); }
-  renderCart();
+function renderHist() {
+  $('histWrap').classList.toggle('hidden', !hist.length);
+  $('hist').innerHTML = hist.slice(0,5).map(o => `<div class="o"><span><b>${esc(o.no)}</b>　${esc(o.date)}　${money(o.total)}</span><a href="${esc(lineUrl(o.text))}" target="_blank" rel="noopener">再傳一次到 LINE</a></div>`).join('');
+}
+const renderAll = () => { renderHead(); renderTabs(); renderProducts(); renderCart(); renderHist(); };
+
+const lineUrl = text => 'https://line.me/R/oaMessage/' + encodeURIComponent(CONFIG.lineId) + '/?' + encodeURIComponent(text);
+
+function orderText(o) {
+  const sh = SHIP()[o.ship];
+  return [`【${CONFIG.shopName} 訂單】${o.no}`,
+    `訂購方式：${o.type==='gb' ? '團購預購（團購價）' : gbActive() ? '急單（一般價）' : '一般訂購'}`,
+    `出貨時間：${shipWhen(o.type)}`,
+    `姓名：${o.name}`, `手機：${o.phone}`, `LINE：${o.line}`,
+    `出貨：${sh.n}`, o.ship === 'post' ? `地址：${o.addr}` : '',
+    '──────', ...o.items.map(i => `${i.n}${i.spec ? '（' + i.spec + '）' : ''} × ${i.q} = NT$${i.sub.toLocaleString()}`),
+    '──────', `商品小計：NT$${o.subtotal.toLocaleString()}`,
+    o.ship === 'post' ? `郵局運費：NT$${o.fee}` : `運費：${sh.f.replace(/^運費/,'')}（於賣場支付）`,
+    `應匯款金額：NT$${o.total.toLocaleString()}`,
+    o.note ? `備註：${o.note}` : '', '\n請提供匯款帳號，謝謝！'].filter(Boolean).join('\n');
 }
 
-function filterCat(cat, el) {
-  currentCat = cat;
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  el.classList.add('active');
-  renderProducts();
+function check() {
+  let ok = true;
+  const set = (id, bad) => { $(id).classList.toggle('bad', bad); if (bad) ok = false; };
+  set('g-name', !$('buyerName').value.trim());
+  set('g-phone', !/^09\d{8}$/.test($('buyerPhone').value.replace(/[\s-]/g, '')));
+  set('g-line', !$('buyerLine').value.trim());
+  $('shipErr').style.display = ship ? 'none' : 'block'; if (!ship) ok = false;
+  set('g-addr', ship === 'post' && !$('buyerAddr').value.trim());
+  return ok;
 }
 
-function filterProducts() {
-  currentSearch = document.getElementById('searchInput').value;
-  renderProducts();
-}
-
-async function submitOrder() {
-  const items = Object.entries(cart).filter(([,v])=>v.qty>0);
-  if(!items.length){ alert('請先加入商品至購物清單！'); return; }
-  const name = document.getElementById('buyerName').value.trim();
-  const phone = document.getElementById('buyerPhone').value.trim();
-  const addr = document.getElementById('buyerAddr').value.trim();
-  const line = document.getElementById('buyerLine').value.trim();
-  const note = document.getElementById('buyerNote').value.trim();
-  if(!name||!phone||!addr||!line){ alert('請填寫姓名、電話、LINE ID 及收貨地址！'); return; }
-
-  const btn = document.querySelector('.submit-btn');
-  btn.textContent = '送出中…'; btn.disabled = true;
-
-  let total = 0;
-  const itemLines = items.map(([,v])=>{ const s=v.sale*v.qty; total+=s; return v.name+' × '+v.qty+' = NT$'+s.toLocaleString(); });
-  const orderText = itemLines.join('\n') + '\n─────────────\n總計：NT$'+total.toLocaleString();
-
-  // ── Telegram 推播 ──
-  const tgMsg = '🛍️ *No.9 夏季團購 - 新訂單！*\n\n'
-    + '👤 姓名：'+name+'\n'
-    + '📞 電話：'+phone+'\n'
-    + '💬 LINE ID：'+line+'\n'
-    + '📦 地址：'+addr+'\n\n'
-    + '📋 訂單明細：\n'+itemLines.join('\n')+'\n\n'
-    + '💰 *總計：NT$'+total.toLocaleString()+'*\n\n'
-    + '📝 備註：'+(note||'無');
-
-  let tgOk = false;
-  try {
-    const tgRes = await fetch('https://api.telegram.org/bot8835047721:AAH0vaTGUDAmzBLLa8sHQrPP3xjPhqUy7ZI/sendMessage', {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ chat_id:'1704366536', text:tgMsg, parse_mode:'Markdown' })
-    });
-    tgOk = tgRes.ok;
-  } catch(e){ tgOk = false; }
-
-  btn.textContent = '✨ 確認送出訂單 ✨'; btn.disabled = false;
-
-  if(tgOk) {
-    document.getElementById('successModal').classList.add('show');
-  } else {
-    alert('送出失敗，請檢查網路連線後再試一次！');
+async function submit() {
+  if (!cart.length) { toast('請先加入商品'); $('productsGrid').scrollIntoView({behavior:'smooth'}); return; }
+  if (!check()) { toast('請完成必填欄位'); document.querySelector('.bad, #shipErr[style*=block]')?.scrollIntoView({behavior:'smooth', block:'center'}); return; }
+  if (type === 'gb' && !gbActive()) { type = 'normal'; renderAll(); toast('團購已截止，已改為一般價，請確認金額後再送出', 3500); return; }
+  const d = new Date(), t = totals();
+  const items = cart.map(c => { const pr = priceOf(findP(c.n)); return {n:c.n, spec:c.spec, q:c.q, price:pr, sub:pr*c.q}; });
+  const o = {
+    no: 'YY' + String(d.getFullYear()).slice(2) + pad(d.getMonth()+1) + pad(d.getDate()) + '-' + String(Math.floor(Math.random()*9000)+1000),
+    date: `${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`,
+    type, name: $('buyerName').value.trim(), phone: $('buyerPhone').value.replace(/[\s-]/g,''), line: $('buyerLine').value.trim(),
+    ship, addr: ship === 'post' ? $('buyerAddr').value.trim() : '', note: $('buyerNote').value.trim(),
+    items, subtotal: t.sub, fee: t.fee, total: t.total
+  };
+  o.text = orderText(o);
+  const btn = $('submitBtn'); btn.disabled = true; btn.textContent = '送出中…';
+  let saved = false;
+  if (CONFIG.endpoint) {
+    try {
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000);
+      const r = await fetch(CONFIG.endpoint, {method:'POST', body: JSON.stringify(o), signal: ctl.signal});
+      clearTimeout(tm);
+      const res = await r.json();
+      if (res.code === 'gb_closed') { btn.disabled = false; btn.textContent = '確認送出訂單'; S.gbEnd = ''; type = 'normal'; renderAll(); toast('團購已截止，已改為一般價，請確認金額後再送出', 3500); return; }
+      saved = res.ok === true;
+    } catch(e) { saved = false; }
   }
+  btn.disabled = false; btn.textContent = '確認送出訂單';
+  hist.unshift({no:o.no, date:o.date, total:o.total, text:o.text}); hist = hist.slice(0,10); save('yy_orders', hist);
+  $('mNo').textContent = o.no;
+  $('mTitle').textContent = saved ? '訂單已送出' : '訂單已建立';
+  $('mWarn').classList.toggle('hidden', saved);
+  $('mLine').href = lineUrl(o.text);
+  $('mText').textContent = o.text;
+  $('mSteps').innerHTML = [
+    '按上方綠色按鈕，在官方 LINE 按「傳送」',
+    '我們會在 LINE 回覆匯款帳號',
+    '匯款後在 LINE 告訴我們帳號後五碼',
+    (o.type === 'gb' ? `團購商品統一 ${md(S.gbShip)} 出貨。` : '') + (ship === 'post' ? '以郵局寄出，並提供郵件號碼' : `出貨前我們會傳${SHIP()[ship].n}賣場連結給您，請選門市下單，並在備註填寫訂單編號 ${o.no}`)
+  ].map(s => `<li>${esc(s)}</li>`).join('');
+  $('successModal').classList.add('show');
+  cart = []; Object.keys(qty).forEach(k => delete qty[k]);
+  $('orderForm').reset(); ship = ''; $('g-addr').classList.add('hidden');
+  renderAll();
 }
 
-function closeModal() {
-  document.getElementById('successModal').classList.remove('show');
-  Object.keys(cart).forEach(k=>delete cart[k]);
-  Object.keys(qtyMap).forEach(k=>delete qtyMap[k]);
-  ['buyerName','buyerPhone','buyerLine','buyerAddr','buyerNote'].forEach(id=>{
-    document.getElementById(id).value='';
-  });
-  renderCart();
-  renderProducts();
-}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.mode) { type = d.mode; renderHead(); renderProducts(); renderCart(); toast(type==='gb' ? `已切換為團購價，統一 ${md(S.gbShip)} 出貨` : '已切換為一般價急單，收款後先出貨', 2600); }
+  else if (d.cat) { cat = d.cat; document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === b)); renderProducts(); }
+  else if (d.dq) { qty[d.dq] = Math.max(1, (qty[d.dq] || 1) + (+d.d)); $('qty_' + d.dq).textContent = qty[d.dq]; }
+  else if (d.add) {
+    const p = PRODUCTS[d.add], sp = $('spec_' + d.add);
+    const spec = sp ? sp.value.trim() : '';
+    if (sp && !spec) { toast(sp.tagName === 'SELECT' ? '請先選擇色號' : '請先填寫規格／色號'); sp.focus(); return; }
+    const n = qty[d.add] || 1, hit = cart.find(c => c.n === p.name && c.spec === spec);
+    if (hit) hit.q += n; else cart.push({n:p.name, spec, q:n});
+    qty[d.add] = 1; renderCart(); renderProducts(); toast('已加入：' + p.name + (spec ? '（' + spec + '）' : ''));
+  }
+  else if (d.cq) { const c = cart[d.cq]; c.q = Math.max(1, c.q + (+d.d)); renderCart(); renderProducts(); }
+  else if (d.rm) { cart.splice(+d.rm, 1); renderCart(); renderProducts(); }
+  else if (d.card) {
+    const p = PRODUCTS[d.card];
+    $('cvTitle').textContent = p.name;
+    $('cvImgs').innerHTML = imgsOf(p).map(u => `<img src="${esc(u)}" alt="${esc(p.name)} 色卡" loading="lazy">`).join('');
+    $('cardView').classList.add('show');
+  }
+  else if (b.id === 'cvClose') $('cardView').classList.remove('show');
+  else if (b.id === 'barBtn') $('cartTop').scrollIntoView({behavior:'smooth'});
+  else if (b.id === 'submitBtn') submit();
+  else if (b.id === 'mCopy') navigator.clipboard.writeText($('mText').textContent).then(() => toast('已複製，可貼到官方 LINE'), () => toast('無法自動複製，請長按文字複製'));
+  else if (b.id === 'mClose') { $('successModal').classList.remove('show'); window.scrollTo({top:0, behavior:'smooth'}); }
+});
+document.addEventListener('change', e => {
+  if (e.target.name === 'ship') {
+    ship = e.target.value;
+    document.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x.dataset.k === ship));
+    $('g-addr').classList.toggle('hidden', ship !== 'post'); $('shipErr').style.display = 'none';
+    renderCart();
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('cardView').classList.remove('show'); });
+$('cardView').addEventListener('click', e => { if (e.target.id === 'cardView') $('cardView').classList.remove('show'); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('spec')) { e.preventDefault(); e.target.closest('.product-card').querySelector('.add-btn').click(); } });
+$('searchInput').addEventListener('input', e => { q = e.target.value; renderProducts(); });
 
-// Init
-renderProducts();
+// 先用上次讀到的後台資料（或備用清單）立即顯示，再向試算表讀最新設定
+const applyData = data => {
+  if (!data || !Array.isArray(data.products) || !data.products.length) return false;
+  PRODUCTS = data.products; S = Object.assign({}, S, data.settings);
+  return true;
+};
+if (CONFIG.endpoint) applyData(load('yy_data', null));
+type = gbActive() ? 'gb' : 'normal';
+renderAll();
+if (CONFIG.endpoint) {
+  fetch(CONFIG.endpoint).then(r => r.json()).then(data => {
+    const wasOn = gbActive();
+    if (applyData(data)) { save('yy_data', data); if (gbActive() && !wasOn) type = 'gb'; renderAll(); }
+  }).catch(() => {});
+}
+}
 </script>
 </body>
 </html>

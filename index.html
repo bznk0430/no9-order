@@ -141,6 +141,10 @@ footer{text-align:center;color:var(--mid-gray);font-size:13px;padding:20px 16px 
 .cv-grid button.on{border-color:var(--coral)}
 .cv-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:5px;background:var(--cream)}
 #cvBig{display:block;width:100%;border-radius:8px;margin-bottom:10px;background:var(--cream)}
+.gift{background:#fff4ec;border:1px dashed var(--coral);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--deep-rose);line-height:1.5}
+.gift b{font-weight:700}
+.gift button{margin-top:6px;border:1.5px solid var(--coral);background:#fff;color:var(--deep-rose);border-radius:6px;min-height:34px;padding:0 10px;font-size:13px}
+.ci-gift{background:#fff4ec;border-radius:8px;padding:8px 12px;margin:6px 0;font-size:14px;color:var(--deep-rose)}
 .card-btn{align-self:flex-start;border:1.5px solid var(--blush);background:#fff;color:var(--deep-rose);border-radius:6px;min-height:36px;padding:0 12px;font-size:14px}
 select.spec{appearance:auto}
 .modal.cv{max-width:640px}
@@ -394,6 +398,11 @@ const expandOpts = str => String(str || '').split(/[,，、\n]/).map(t => t.trim
   return Array.from({length: b - a + 1}, (_, k) => m[1] + String(a + k).padStart(w, '0'));
 });
 const optsOf = p => p.opts === '自填' ? 'free' : expandOpts(p.opts);
+// 買齊全部色號送贈品：商品名稱含 match 的商品，每個色號都至少買 1 個
+const GIFTS = [{match: '手札旅人', gift: '手札旅人色卡'}];
+const giftRule = p => p && Array.isArray(optsOf(p)) && GIFTS.find(g => p.name.includes(g.match));
+const giftProgress = p => { const o = optsOf(p), have = new Set(cart.filter(c => c.n === p.name).map(c => c.spec)); return {have: o.filter(v => have.has(v)).length, need: o.length}; };
+const giftsEarned = () => PRODUCTS.filter(giftRule).filter(p => { const g = giftProgress(p); return g.need && g.have === g.need; }).map(p => giftRule(p).gift);
 // 色卡圖片：Google 雲端硬碟分享連結、完整網址，或放在網站「色卡」資料夾的檔名；多張用逗號分隔
 // 寫法：第一張＝商品主圖；「05=檔名」＝色號 05 的色卡；「彩膠-*.jpg」＝每個色號各一張（* 換成色號）
 const imgUrl = u => {
@@ -507,6 +516,7 @@ function renderProducts() {
       <div class="name">${esc(p.name)}</div>
       <div class="price-row">${price}</div>
       ${specField(p, i)}
+      ${giftRule(p) ? (() => { const g = giftProgress(p); return `<div class="gift">🎁 一次買齊 <b>${esc(optsOf(p)[0])}～${esc(optsOf(p).slice(-1)[0])} 全部 ${g.need} 色</b>（每色 1 罐）送<b>${esc(giftRule(p).gift)}</b>${g.have ? `<br>${g.have === g.need ? '✅ 已買齊，訂單會附贈色卡' : `目前已選 ${g.have}／${g.need} 色`}` : ''}${g.have < g.need ? `<br><button data-addall="${i}">一次加入全部 ${g.need} 色</button>` : ''}</div>`; })() : ''}
       ${ci ? `<div class="sw hidden" id="sw_${i}"><button data-card="${i}" data-color="1" aria-label="看所選色號色卡"><img alt=""></button><span></span></div>` : ''}
       ${ci ? `<button class="card-btn" data-card="${i}">看全部色卡</button>` : im.length > 1 ? `<button class="card-btn" data-card="${i}">看更多照片</button>` : ''}
       <div class="qty-row">
@@ -537,7 +547,7 @@ function renderCart() {
     <div class="ci-qty"><button class="qty-btn" data-cq="${j}" data-d="-1" aria-label="減少">−</button><span class="qty-display">${c.q}</span><button class="qty-btn" data-cq="${j}" data-d="1" aria-label="增加">+</button></div>
     <div class="ci-price">${money(priceOf(findP(c.n)) * c.q)}</div>
     <button class="ci-remove" data-rm="${j}" aria-label="移除">✕</button>
-  </div>`).join('');
+  </div>`).join('') + giftsEarned().map(g => `<div class="ci-gift">🎁 贈品：${esc(g)} × 1（已買齊全部色號）</div>`).join('');
   $('sum').innerHTML = `<span>商品小計（${t.count} 件${gbActive() ? '・' + (type==='gb'?'團購價':'一般價') : ''}）</span><span>${money(t.sub)}</span>
     <span>運費</span><span>${ship==='post' ? money(t.fee) : ship ? SHIP()[ship].f : '依出貨方式'}</span>
     <span class="t">應匯款金額</span><span class="tp">${money(t.total)}</span>`;
@@ -561,6 +571,7 @@ function orderText(o) {
     `姓名：${o.name}`, `手機：${o.phone}`, `LINE：${o.line}`,
     `出貨：${sh.n}`, o.ship === 'post' ? `地址：${o.addr}` : '',
     '──────', ...o.items.map(i => `${i.n}${i.spec ? '（' + i.spec + '）' : ''} × ${i.q} = NT$${i.sub.toLocaleString()}`),
+    ...(o.gifts || []).map(g => `🎁 贈品：${g} × 1`),
     '──────', `商品小計：NT$${o.subtotal.toLocaleString()}`,
     o.ship === 'post' ? `郵局運費：NT$${o.fee}` : `運費：${sh.f.replace(/^運費/,'')}（於賣場支付）`,
     `應匯款金額：NT$${o.total.toLocaleString()}`,
@@ -589,9 +600,10 @@ async function submit() {
     date: `${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`,
     type, name: $('buyerName').value.trim(), phone: $('buyerPhone').value.replace(/[\s-]/g,''), line: $('buyerLine').value.trim(),
     ship, addr: ship === 'post' ? $('buyerAddr').value.trim() : '', note: $('buyerNote').value.trim(),
-    items, subtotal: t.sub, fee: t.fee, total: t.total
+    items, subtotal: t.sub, fee: t.fee, total: t.total, gifts: giftsEarned()
   };
   o.text = orderText(o);
+  if (o.gifts.length) o.note = o.gifts.map(g => '🎁 贈品：' + g).join('；') + (o.note ? '\n' + o.note : '');   // 存進後台訂單備註
   const btn = $('submitBtn'); btn.disabled = true; btn.textContent = '送出中…';
   let saved = false;
   if (CONFIG.endpoint) {
@@ -636,6 +648,11 @@ document.addEventListener('click', e => {
     const n = qty[d.add] || 1, hit = cart.find(c => c.n === p.name && c.spec === spec);
     if (hit) hit.q += n; else cart.push({n:p.name, spec, q:n});
     qty[d.add] = 1; renderCart(); renderProducts(); toast('已加入：' + p.name + (spec ? '（' + spec + '）' : ''));
+  }
+  else if (d.addall) {
+    const p = PRODUCTS[d.addall]; let n = 0;
+    optsOf(p).forEach(v => { if (!cart.find(c => c.n === p.name && c.spec === v)) { cart.push({n: p.name, spec: v, q: 1}); n++; } });
+    renderCart(); renderProducts(); toast(`已加入 ${n} 色，40 色已買齊，訂單會附贈${giftRule(p).gift}`.replace('40', optsOf(p).length), 3000);
   }
   else if (d.cq) { const c = cart[d.cq]; c.q = Math.max(1, c.q + (+d.d)); renderCart(); renderProducts(); }
   else if (d.rm) { cart.splice(+d.rm, 1); renderCart(); renderProducts(); }

@@ -558,11 +558,18 @@ function renderCart() {
 
 function renderHist() {
   $('histWrap').classList.toggle('hidden', !hist.length);
-  $('hist').innerHTML = hist.slice(0,5).map(o => `<div class="o"><span><b>${esc(o.no)}</b>　${esc(o.date)}　${money(o.total)}</span><a href="${esc(lineUrl(o.text))}" target="_blank" rel="noopener">再傳一次到 LINE</a></div>`).join('');
+  $('hist').innerHTML = hist.slice(0,5).map(o => `<div class="o"><span><b>${esc(o.no)}</b>　${esc(o.date)}　${money(o.total)}</span><a href="${esc(lineUrl(o.text))}" data-copy="${esc(o.text)}" target="_blank" rel="noopener">再傳一次到 LINE</a></div>`).join('');
 }
 const renderAll = () => { renderHead(); renderTabs(); renderProducts(); renderCart(); renderHist(); };
 
-const lineUrl = text => 'https://line.me/R/oaMessage/' + encodeURIComponent(CONFIG.lineId) + '/?' + encodeURIComponent(text);
+const IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+const lineUrl = text => IS_MOBILE
+  ? 'https://line.me/R/oaMessage/' + encodeURIComponent(CONFIG.lineId) + '/?' + encodeURIComponent(text)
+  : 'https://line.me/R/ti/p/' + encodeURIComponent(CONFIG.lineId);
+const copyText = text => {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  return new Promise((ok, no) => { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy') ? ok() : no(); } catch(e) { no(e); } t.remove(); });
+};
 
 function orderText(o) {
   const sh = SHIP()[o.ship];
@@ -623,9 +630,11 @@ async function submit() {
   $('mTitle').textContent = saved ? '訂單已送出' : '訂單已建立';
   $('mWarn').classList.toggle('hidden', saved);
   $('mLine').href = lineUrl(o.text);
+  $('mLine').dataset.copy = o.text;
+  $('mLine').textContent = IS_MOBILE ? '傳送訂單到官方 LINE' : '複製訂單並開啟官方 LINE';
   $('mText').textContent = o.text;
   $('mSteps').innerHTML = [
-    '按上方綠色按鈕，在官方 LINE 按「傳送」',
+    IS_MOBILE ? '按上方綠色按鈕，在官方 LINE 按「傳送」' : '按上方綠色按鈕（訂單內容會自動複製），在電腦版 LINE 開啟官方帳號的聊天室，按 Ctrl+V（Mac 按 ⌘+V）貼上後傳送。電腦沒有 LINE 的話，請改用手機下單',
     '我們會在 LINE 回覆匯款帳號',
     '匯款後在 LINE 告訴我們帳號後五碼',
     (o.type === 'gb' ? `團購商品統一 ${md(S.gbShip)} 出貨。` : '') + (ship === 'post' ? '以郵局寄出，並提供郵件號碼' : `出貨前我們會傳${SHIP()[ship].n}賣場連結給您，請選門市下單，並在備註填寫訂單編號 ${o.no}`)
@@ -637,6 +646,8 @@ async function submit() {
 }
 
 document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-copy]');
+  if (a && !IS_MOBILE) { copyText(a.dataset.copy).then(() => toast('訂單已複製，請到官方 LINE 聊天室貼上送出', 4000), () => toast('無法自動複製，請按下方「複製訂單內容」', 4000)); return; }
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
   if (d.mode) { type = d.mode; renderHead(); renderProducts(); renderCart(); toast(type==='gb' ? `已切換為團購價，統一 ${md(S.gbShip)} 出貨` : '已切換為一般價急單，收款後先出貨', 2600); }
@@ -667,7 +678,7 @@ document.addEventListener('click', e => {
   else if (b.id === 'cvClose') $('cardView').classList.remove('show');
   else if (b.id === 'barBtn') $('cartTop').scrollIntoView({behavior:'smooth'});
   else if (b.id === 'submitBtn') submit();
-  else if (b.id === 'mCopy') navigator.clipboard.writeText($('mText').textContent).then(() => toast('已複製，可貼到官方 LINE'), () => toast('無法自動複製，請長按文字複製'));
+  else if (b.id === 'mCopy') copyText($('mText').textContent).then(() => toast('已複製，可貼到官方 LINE'), () => toast('無法自動複製，請長按文字複製'));
   else if (b.id === 'mClose') { $('successModal').classList.remove('show'); window.scrollTo({top:0, behavior:'smooth'}); }
 });
 document.addEventListener('change', e => {

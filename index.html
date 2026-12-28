@@ -480,7 +480,7 @@ function openViewer(i, colorFirst) {
   const big = colorFirst && curImg ? [curImg] : main;
   $('cvImgs').innerHTML = big.map(u => `<img src="${esc(u)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`).join('');
   const tiles = Array.isArray(o) ? o.map(v => ({v, u: colorImg(p, v)})).filter(t => t.u) : [];
-  $('cvColors').innerHTML = tiles.length ? `<div class="cv-sub">點色卡直接選色號（${tiles.length} 色）</div><div class="cv-grid">${tiles.map(t =>
+  $('cvColors').innerHTML = tiles.length ? `<div class="cv-sub">${/^[A-Za-z]*\d/.test(o[0]) ? `點色卡直接選色號（${tiles.length} 色）` : `點圖片直接選款式（${tiles.length} 種）`}</div><div class="cv-grid">${tiles.map(t =>
     `<button data-pick="${esc(t.v)}" class="${t.v === cur ? 'on' : ''}"><img src="${esc(t.u)}" alt="${esc(t.v)}" loading="lazy" onerror="this.parentNode.remove()">${esc(t.v)}</button>`).join('')}</div>` : '';
   $('cardView').classList.add('show');
   $('cardView').querySelector('.modal').scrollTop = 0;

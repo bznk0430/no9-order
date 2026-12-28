@@ -440,8 +440,8 @@ const gbUpcoming = () => !!(S.gbStart && today() < S.gbStart);
 const findP = n => PRODUCTS.find(p => p.name === n);
 const priceOf = (p, t = type) => t === 'gb' ? (p.gb || p.price) : p.price;
 const SHIP = () => ({
-  '711': {n:'7-11 賣貨便', logo:'l711', tag:'7-11', s:'收款後傳賣場連結給您，在賣場選門市下單', f:'運費依賣貨便規定'},
-  'fm':  {n:'全家 好賣＋', logo:'lfm', tag:'全家', s:'收款後傳賣場連結給您，在賣場選門市下單', f:'運費依好賣＋規定'},
+  '711': {n:'7-11 賣貨便', logo:'l711', tag:'7-11', s:'收款後傳賣場連結給您，在賣場選門市下單。賣場須標價，會開 20 元商品，20 元隨貨退還', f:'運費依賣貨便規定'},
+  'fm':  {n:'全家 好賣＋', logo:'lfm', tag:'全家', s:'收款後傳賣場連結給您，在賣場選門市下單。賣場須標價，會開 20 元商品，20 元隨貨退還', f:'運費依好賣＋規定'},
   'post':{n:'郵局寄送', logo:'lpo', tag:'郵局', s:'寄到您填寫的地址', f:money(S.postFee)}
 });
 const shipWhen = t => t === 'gb' ? `團購統一 ${md(S.gbShip)} 出貨` : S.normalShip;
@@ -646,7 +646,7 @@ async function submit() {
     IS_MOBILE ? '按上方綠色按鈕，在官方 LINE 按「傳送」' : '用手機 LINE 掃描上方 QR code，按「傳送」。有安裝電腦版 LINE 的話，也可以按「複製訂單內容」，到官方帳號 ' + CONFIG.lineId + ' 的聊天室貼上傳送',
     '我們會在 LINE 回覆匯款帳號',
     '匯款後在 LINE 告訴我們帳號後五碼',
-    (o.type === 'gb' ? `團購商品統一 ${md(S.gbShip)} 出貨。` : '') + (ship === 'post' ? '以郵局寄出，並提供郵件號碼' : `出貨前我們會傳${SHIP()[ship].n}賣場連結給您，請選門市下單，並在備註填寫訂單編號 ${o.no}`)
+    (o.type === 'gb' ? `團購商品統一 ${md(S.gbShip)} 出貨。` : '') + (ship === 'post' ? '以郵局寄出，並提供郵件號碼' : `出貨前我們會傳${SHIP()[ship].n}賣場連結給您，請選門市下單，並在備註填寫訂單編號 ${o.no}。賣場商品標價 20 元（賣場規定須有金額），這 20 元會隨貨退還給您`)
   ].map(s => `<li>${esc(s)}</li>`).join('');
   $('successModal').classList.add('show');
   cart = []; Object.keys(qty).forEach(k => delete qty[k]);
